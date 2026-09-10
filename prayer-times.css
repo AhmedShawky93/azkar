@@ -1,15 +1,19 @@
 /* ويدجت مواقيت الصلاة — طمأنينة
    يعتمد فقط على كلاسات جديدة بادئتها pt- حتى لا يتعارض مع main.css
-   استخدم متغيّر --pt-accent لمطابقة أي لون تُريده (افتراضيًا لون الموقع #115e4a) */
-
+   خصّص الألوان عبر المتغيّرات في .pt-widget أدناه */
+.pt-results{
+  margin-bottom: 16px;
+}
 .pt-widget {
+  --pt-accent-dark: #0c3f32;
   --pt-accent: #115e4a;
+  --pt-accent-light: #1f8a6c;
   --pt-bg: rgba(17, 94, 74, 0.06);
   --pt-border: rgba(17, 94, 74, 0.18);
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-width: 640px;
+  gap: 16px;
+  max-width: 720px;
 }
 
 .pt-form {
@@ -21,8 +25,8 @@
 .pt-form input,
 .pt-form select {
   flex: 1 1 160px;
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
   border: 1px solid var(--pt-border);
   font-family: inherit;
   font-size: 0.95rem;
@@ -34,10 +38,11 @@
   border: 1px solid var(--pt-border);
   background: transparent;
   color: inherit;
-  border-radius: 8px;
-  padding: 8px 12px;
+  border-radius: 999px;
+  padding: 10px 16px;
   cursor: pointer;
   font-family: inherit;
+  white-space: nowrap;
 }
 
 .pt-geo:hover {
@@ -48,46 +53,66 @@
   min-height: 1.2em;
 }
 
+/* البطاقة الكبيرة بتدرّج أخضر غامق، بنفس روح بطاقة "لحظات من الذكر" */
+.pt-card-outer {
+  background: linear-gradient(135deg, var(--pt-accent-dark) 0%, var(--pt-accent) 55%, var(--pt-accent-light) 100%);
+  border-radius: 24px;
+  padding: 28px 24px 24px;
+  color: #fff;
+  box-shadow: 0 16px 32px rgba(12, 63, 50, 0.25);
+}
+
+.pt-next-pill {
+  display: table;
+  margin: 0 auto 20px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
 .pt-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  grid-template-columns: repeat(6, 1fr);
   gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .pt-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .pt-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 12px 8px;
-  border-radius: 10px;
-  background: var(--pt-bg);
-  border: 1px solid var(--pt-border);
+  gap: 6px;
+  padding: 14px 6px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .pt-card.pt-next {
-  background: var(--pt-accent);
-  border-color: var(--pt-accent);
-  color: #fff;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--pt-accent-dark);
 }
 
 .pt-label {
   font-size: 0.85rem;
-  opacity: 0.85;
+  opacity: 0.8;
 }
 
 .pt-time {
-  font-size: 1.05rem;
-  font-weight: 600;
-}
-
-.pt-next-label {
-  text-align: center;
-  font-weight: 600;
-  margin: 4px 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
 }
 
 .pt-meta {
   text-align: center;
-  margin: 0;
+  margin: 18px 0 0;
+  font-size: 0.85rem;
+  opacity: 0.75;
 }

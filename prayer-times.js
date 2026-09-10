@@ -106,6 +106,18 @@
     return fetchJSON(url).then(function (data) { return data.data; });
   }
 
+  function reverseGeocode(lat, lng) {
+    var url = 'https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + lat +
+      '&longitude=' + lng + '&localityLanguage=ar';
+    return fetchJSON(url).then(function (data) {
+      var city = data.city || data.locality || data.principalSubdivision || '';
+      var country = data.countryName || '';
+      return { city: city, country: country };
+    }).catch(function () {
+      return { city: '', country: '' };
+    });
+  }
+
   function render(container) {
     container.innerHTML = '';
     container.classList.add('pt-widget');
@@ -149,22 +161,26 @@
       resultsWrap.innerHTML = '';
       if (countdownTimer) clearInterval(countdownTimer);
 
+      var card = el('div', { class: 'pt-card-outer' });
+
+      var nextPill = el('div', { class: 'pt-next-pill' });
+      card.appendChild(nextPill);
+
       var grid = el('div', { class: 'pt-grid' });
       PRAYER_ORDER.forEach(function (key) {
-        var card = el('div', { class: 'pt-card', 'data-prayer': key }, [
+        var pcard = el('div', { class: 'pt-card', 'data-prayer': key }, [
           el('span', { class: 'pt-label', text: PRAYER_LABELS[key] }),
           el('span', { class: 'pt-time', text: to12h(timings[key]) })
         ]);
-        grid.appendChild(card);
+        grid.appendChild(pcard);
       });
-      resultsWrap.appendChild(grid);
-
-      var nextLabel = el('p', { class: 'pt-next-label' });
-      resultsWrap.appendChild(nextLabel);
+      card.appendChild(grid);
 
       if (metaLabel) {
-        resultsWrap.appendChild(el('p', { class: 'muted pt-meta', text: metaLabel }));
+        card.appendChild(el('p', { class: 'pt-meta', text: metaLabel }));
       }
+
+      resultsWrap.appendChild(card);
 
       function updateNext() {
         var upcoming = null;
@@ -173,16 +189,16 @@
           var diff = minutesFromNow(timings[key]);
           if (diff >= 0) { upcoming = { key: key, diff: diff }; break; }
         }
-        grid.querySelectorAll('.pt-card').forEach(function (card) {
-          card.classList.toggle('pt-next', !!upcoming && card.getAttribute('data-prayer') === upcoming.key);
+        grid.querySelectorAll('.pt-card').forEach(function (pcard) {
+          pcard.classList.toggle('pt-next', !!upcoming && pcard.getAttribute('data-prayer') === upcoming.key);
         });
         if (upcoming) {
           var hrs = Math.floor(upcoming.diff / 60);
           var mins = upcoming.diff % 60;
           var countdown = hrs > 0 ? (hrs + ' س و ' + mins + ' د') : (mins + ' د');
-          nextLabel.textContent = PRAYER_LABELS[upcoming.key] + ' بعد ' + countdown;
+          nextPill.textContent = PRAYER_LABELS[upcoming.key] + ' بعد ' + countdown;
         } else {
-          nextLabel.textContent = 'فجر الغد ' + to12h(timings.Fajr);
+          nextPill.textContent = 'فجر الغد ' + to12h(timings.Fajr);
         }
       }
 
@@ -193,15 +209,23 @@
     function loadAndRender(source) {
       status.textContent = 'جارِ التحميل...';
       resultsWrap.innerHTML = '';
-      var promise = source.type === 'coords'
+
+      var timingsPromise = source.type === 'coords'
         ? fetchByCoords(source.lat, source.lng, source.method)
         : fetchByCity(source.city, source.country, source.method);
+      var placePromise = source.type === 'coords'
+        ? reverseGeocode(source.lat, source.lng)
+        : Promise.resolve({ city: source.city, country: source.country });
 
-      promise.then(function (data) {
+      Promise.all([timingsPromise, placePromise]).then(function (results) {
+        var data = results[0];
+        var place = results[1];
         status.textContent = '';
         var hijri = data.date && data.date.hijri;
         var hijriLabel = hijri ? (hijri.day + ' ' + hijri.month.ar + ' ' + hijri.year + ' هـ') : '';
-        var locationLabel = source.city ? (source.city + '، ' + source.country) : 'موقعك الحالي';
+        var locationLabel = place.city
+          ? (place.country ? (place.city + '، ' + place.country) : place.city)
+          : 'موقعك الحالي';
         var metaLabel = hijriLabel ? (locationLabel + ' — ' + hijriLabel) : locationLabel;
         renderTimings(data.timings, metaLabel);
 
