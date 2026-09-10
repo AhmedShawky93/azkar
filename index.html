@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#115e4a" />
+    <link rel="stylesheet" href="main.css" />
+    <title>طمأنينة | أذكار وقرآن وسبحة</title>
+  </head>
+
+  <body>
+    <a class="skip" href="#view">انتقل إلى المحتوى</a>
+
+    <div class="app">
+      <aside class="sidebar">
+        <div class="logo">✦ طمأنينة</div>
+        <p class="muted">أذكارك معك، في كل وقت</p>
+
+        <div class="nav-title">مساحتك</div>
+        <nav id="mainNav" class="nav-list" aria-label="التنقل الرئيسي"></nav>
+
+        <div class="nav-title">مكتبة الأذكار</div>
+        <nav id="categoryNav" class="nav-list" aria-label="أقسام الأذكار"></nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar row between">
+          <div>
+            <strong id="pageTitle">الرئيسية</strong>
+            <p id="dateLabel" class="muted"></p>
+          </div>
+          <div class="row">
+            <button id="fontDown" aria-label="تصغير خط الأذكار">أ−</button>
+            <button id="fontUp" aria-label="تكبير خط الأذكار">أ+</button>
+            <button id="themeButton" aria-label="تغيير مظهر الموقع">☾</button>
+          </div>
+        </header>
+
+        <section id="view" tabindex="-1"></section>
+
+        <footer>
+          طمأنينة — مكتبة مختارة قابلة للتوسعة.
+          <br />
+          التخزين محلي على هذا المتصفح، ولا توجد مزامنة سحابية.
+          <br />
+          لا تُفهم عدادات التطبيق على أنها تحديد شرعي لعدد الذكر إلا بنص
+          الملاحظة.
+        </footer>
+      </main>
+    </div>
+
+    <dialog id="addDialog" aria-labelledby="addTitle">
+      <form id="addForm">
+        <div class="row between">
+          <h2 id="addTitle">إضافة ذكر أو دعاء</h2>
+          <button type="button" id="closeDialog" aria-label="إغلاق">✕</button>
+        </div>
+
+        <p class="muted">
+          الإضافات الشخصية تظهر بعلامة «محتوى شخصي»، ولا تعتبر موثقة تلقائيًا.
+        </p>
+
+        <label>
+          <span>العنوان</span>
+          <input
+            name="title"
+            required
+            maxlength="100"
+            placeholder="مثلًا: دعاء أحب تذكره"
+          />
+        </label>
+
+        <label>
+          <span>النص</span>
+          <textarea name="text" required maxlength="10000"></textarea>
+        </label>
+
+        <label>
+          <span>المصدر أو الملاحظة</span>
+          <input
+            name="source"
+            maxlength="250"
+            placeholder="اكتب المصدر إن وجد"
+          />
+        </label>
+
+        <label>
+          <span>هدف القراءة الشخصي</span>
+          <input
+            name="target"
+            type="number"
+            required
+            min="1"
+            max="10000"
+            value="1"
+          />
+        </label>
+
+        <button class="primary" type="submit">حفظ الإضافة</button>
+      </form>
+    </dialog>
+
+    <input id="importFile" type="file" accept="application/json,.json" hidden />
+    <div id="toast" role="status" hidden></div>
+    <script src="main.js"></script>
+  </body>
+</html>
