@@ -1,0 +1,93 @@
+/* ويدجت مواقيت الصلاة — طمأنينة
+   يعتمد فقط على كلاسات جديدة بادئتها pt- حتى لا يتعارض مع main.css
+   استخدم متغيّر --pt-accent لمطابقة أي لون تُريده (افتراضيًا لون الموقع #115e4a) */
+
+.pt-widget {
+  --pt-accent: #115e4a;
+  --pt-bg: rgba(17, 94, 74, 0.06);
+  --pt-border: rgba(17, 94, 74, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 640px;
+}
+
+.pt-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pt-form input,
+.pt-form select {
+  flex: 1 1 160px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--pt-border);
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: transparent;
+  color: inherit;
+}
+
+.pt-geo {
+  border: 1px solid var(--pt-border);
+  background: transparent;
+  color: inherit;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.pt-geo:hover {
+  background: var(--pt-bg);
+}
+
+.pt-status {
+  min-height: 1.2em;
+}
+
+.pt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 8px;
+}
+
+.pt-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px;
+  border-radius: 10px;
+  background: var(--pt-bg);
+  border: 1px solid var(--pt-border);
+}
+
+.pt-card.pt-next {
+  background: var(--pt-accent);
+  border-color: var(--pt-accent);
+  color: #fff;
+}
+
+.pt-label {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.pt-time {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.pt-next-label {
+  text-align: center;
+  font-weight: 600;
+  margin: 4px 0 0;
+}
+
+.pt-meta {
+  text-align: center;
+  margin: 0;
+}
