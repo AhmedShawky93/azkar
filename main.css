@@ -25,7 +25,6 @@
   --read-font: "Noto Naskh Arabic", "Traditional Arabic", "Amiri",
     "Geeza Pro", serif;
   --tap: 44px;
-  --tabbar-h: 58px;
   --radius: 16px;
   --tile: #cfe6f8;
 }
@@ -55,7 +54,7 @@ html {
 
 body {
   margin: 0;
-  padding-bottom: calc(var(--tabbar-h) + 16px + env(safe-area-inset-bottom));
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
   background: var(--bg);
   color: var(--text);
   font-family: var(--ui-font);
@@ -203,35 +202,6 @@ small, .muted { color: var(--muted) }
 #backButton { font-size: 19px; color: var(--text) }
 #backButton:hover, .topbar-actions button:hover { background: var(--line) }
 
-/* شريط التنقل السفلي: نصوص فقط كما في التطبيقات المشابهة */
-.tabbar {
-  position: fixed;
-  inset-inline: 0;
-  bottom: 0;
-  z-index: 40;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
-  background: var(--surface);
-  border-top: 1px solid var(--line);
-}
-.tabbar button {
-  min-height: 48px;
-  padding: 6px 2px;
-  border: 0;
-  border-radius: 10px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 12.5px;
-  font-weight: 600;
-}
-.tabbar button[aria-pressed="true"] {
-  color: var(--accent);
-  font-weight: 800;
-  background: var(--accent2);
-}
-
 /* ===================== الرئيسية ===================== */
 
 .hero {
@@ -334,35 +304,6 @@ small, .muted { color: var(--muted) }
 /* ===================== المكتبة والبطاقات ===================== */
 
 .toolbar { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 10px }
-.chips {
-  display: flex;
-  gap: 7px;
-  overflow-x: auto;
-  padding: 2px 0 8px;
-  margin-bottom: 4px;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-.chips::-webkit-scrollbar { display: none }
-.chips button {
-  flex: 0 0 auto;
-  min-height: var(--tap);
-  padding: 8px 14px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  color: var(--text);
-}
-.chips button[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: transparent;
-  color: var(--accent-ink);
-  font-weight: 800;
-}
-
 .grid { display: grid; grid-template-columns: 1fr; gap: 10px }
 
 .card {
@@ -600,7 +541,7 @@ dialog label span { display: block; margin-bottom: 5px; font-size: 13px; font-we
 
 #toast {
   position: fixed;
-  bottom: calc(var(--tabbar-h) + 12px + env(safe-area-inset-bottom));
+  bottom: calc(12px + env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
   max-width: calc(100% - 24px);
@@ -649,10 +590,9 @@ footer {
 
 @media (min-width: 1000px) {
   body { padding-bottom: 0 }
-  .tabbar { display: none }
   .app {
     display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-columns: 262px minmax(0, 1fr);
     min-height: 100vh;
   }
   .sidebar {
@@ -707,7 +647,6 @@ footer {
   #backButton { display: none }
   .box { padding: 18px }
   .card { padding: 18px }
-  .chips { flex-wrap: wrap; overflow: visible }
   .categories { grid-template-columns: repeat(4, minmax(0, 1fr)) }
 }
 
@@ -720,7 +659,7 @@ footer {
 }
 
 @media print {
-  .sidebar, .topbar, .tabbar, .toolbar, .chips, .actions, .favorite,
+  .sidebar, .topbar, .toolbar, .actions, .favorite,
   footer, #toast { display: none !important }
   body { background: #fff; color: #000; padding: 0 }
   .app { display: block }
@@ -731,4 +670,257 @@ footer {
 /* على الشاشات الضيقة نعرض التاريخ الميلادي فقط */
 @media (max-width: 430px) {
   .topbar .hijri { display: none }
+}
+
+/* =========================================================
+   v3: سايد بار شامل (درج على الموبايل) + القرآن + الأسماء
+   ========================================================= */
+
+.scrim {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: #0b1620b3;
+}
+.menu-btn { display: none }
+.drawer-close { display: none }
+.sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+
+/* الأدوات الصغيرة أعلى قائمة البطاقات */
+.list-controls { margin-bottom: 8px; gap: 6px }
+.list-controls p { font-size: 11.5px; margin: 0 }
+.list-controls button {
+  min-height: 32px;
+  min-width: 0;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+.list-controls button[aria-pressed="true"] {
+  background: var(--accent2);
+  color: var(--accent);
+  border-color: transparent;
+}
+
+@media (max-width: 999px) {
+  .menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+    padding: 0;
+    border: 0;
+    border-radius: 11px;
+    background: var(--surface2);
+    color: var(--text);
+    font-size: 16px;
+  }
+  .drawer-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: var(--surface2);
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .sidebar {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: auto;
+    height: 100%;
+    width: min(86vw, 320px);
+    z-index: 50;
+    padding: 14px 12px calc(20px + env(safe-area-inset-bottom));
+    background: var(--surface);
+    border-left: 1px solid var(--line);
+    box-shadow: -12px 0 32px #0000002e;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform .22s ease, visibility .22s;
+  }
+  .sidebar.open { transform: translateX(0); visibility: visible }
+  body.drawer-open { overflow: hidden }
+  .sidebar .logo { font-size: 20px; font-weight: 800; color: var(--accent) }
+  .sidebar p { font-size: 12px; margin: 2px 0 0 }
+  .nav-title {
+    margin: 18px 6px 8px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .nav-list { display: grid; gap: 3px }
+  .nav-list button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 11px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: start;
+  }
+  .nav-list button:hover { background: var(--surface2) }
+  .nav-list button[aria-pressed="true"] {
+    background: var(--accent2);
+    color: var(--accent);
+    font-weight: 800;
+  }
+  .nav-list small { font-size: 11px; color: var(--muted) }
+}
+
+/* ===================== القرآن ===================== */
+
+.quran-continue { margin-bottom: 12px; border-color: color-mix(in srgb, var(--accent) 38%, var(--line)) }
+.quran-continue h2 { margin: 8px 0 2px; font-size: 19px }
+.quran-continue p { margin: 0 0 10px; font-size: 12px }
+.quran-status { margin-bottom: 12px }
+.quran-status h3 { margin-bottom: 4px }
+.quran-status progress { margin-top: 10px }
+
+.surah-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px }
+.surah-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: "num name" "num meta";
+  align-items: center;
+  gap: 0 10px;
+  min-height: 62px;
+  padding: 9px 12px;
+  text-align: start;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.surah-num {
+  grid-area: num;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--accent2);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+}
+.surah-name { grid-area: name; font-size: 14.5px; font-weight: 700; line-height: 1.5 }
+.surah-item small { grid-area: meta; font-size: 10.5px; line-height: 1.6 }
+.surah-item.marked { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--surface)) }
+
+.surah-head h2 { margin: 0 0 2px; font-size: 20px }
+.surah { max-width: 900px; margin-inline: auto }
+.surah-head p { margin: 0 0 10px; font-size: 12px }
+.surah-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.surah-nav button {
+  flex: 1 1 auto;
+  min-height: 40px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 11px;
+  background: var(--surface2);
+  border: 0;
+  color: var(--text);
+}
+.basmala {
+  text-align: center;
+  font-family: var(--read-font);
+  font-size: calc(var(--reading-size) * .92);
+  line-height: 2;
+  margin: 14px 0 18px;
+}
+.ayah {
+  font-family: var(--read-font);
+  font-size: var(--reading-size);
+  line-height: 2.2;
+  margin: 0 0 10px;
+  padding: 3px 5px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: justify;
+}
+.ayah.marked { background: color-mix(in srgb, var(--accent) 13%, transparent) }
+.ayah-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 27px;
+  height: 27px;
+  padding: 0 7px;
+  margin-inline-start: 7px;
+  border-radius: 999px;
+  background: var(--accent2);
+  color: var(--accent);
+  font-family: var(--ui-font);
+  font-size: 12px;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+/* ===================== أسماء الله الحسنى ===================== */
+
+.asma-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px }
+.asma-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.asma-num { font-size: 11px; color: var(--muted); min-width: 18px }
+.asma-item strong { font-family: var(--read-font); font-size: 19px; font-weight: 700 }
+
+/* على الديسكتوب: عمود عمل أوسع لصفحات القرآن والأسماء دون تغيير صفحة البداية */
+@media (min-width: 1000px) {
+  .main { min-width: min(820px, 100%) }
+}
+
+/* صفوف البطاقة: القسم + حالة الإكمال */
+.card-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px }
+
+/* ===================== حالة الإكمال ===================== */
+
+.card .pill.done {
+  background: color-mix(in srgb, var(--accent) 20%, var(--surface));
+  color: var(--accent);
+  font-weight: 800;
+}
+.card.completed { background: color-mix(in srgb, var(--accent) 4%, var(--surface)) }
+.card.completed .reading { opacity: .92 }
+
+@media print {
+  .menu-btn, .drawer-close, .scrim, .list-controls { display: none !important }
 }
