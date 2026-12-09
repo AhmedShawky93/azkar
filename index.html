@@ -2,7 +2,10 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <meta name="theme-color" content="#115e4a" />
     <link rel="stylesheet" href="main.css" />
     <link rel="stylesheet" href="prayer-times.css" />
@@ -25,12 +28,13 @@
       </aside>
 
       <main class="main">
-        <header class="topbar row between">
-          <div>
+        <header class="topbar">
+          <button id="backButton" type="button" aria-label="رجوع" hidden>›</button>
+          <div class="topbar-title">
             <strong id="pageTitle">الرئيسية</strong>
             <p id="dateLabel" class="muted"></p>
           </div>
-          <div class="row">
+          <div class="topbar-actions">
             <button id="fontDown" aria-label="تصغير خط الأذكار">أ−</button>
             <button id="fontUp" aria-label="تكبير خط الأذكار">أ+</button>
             <button id="themeButton" aria-label="تغيير مظهر الموقع">☾</button>
@@ -105,6 +109,8 @@
         <button class="primary" type="submit">حفظ الإضافة</button>
       </form>
     </dialog>
+
+    <nav id="tabBar" class="tabbar" aria-label="التنقل السريع"></nav>
 
     <input id="importFile" type="file" accept="application/json,.json" hidden />
     <div id="toast" role="status" hidden></div>
