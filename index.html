@@ -16,19 +16,46 @@
     <a class="skip" href="#view">انتقل إلى المحتوى</a>
 
     <div class="app">
-      <aside class="sidebar">
-        <div class="logo">✦ طمأنينة</div>
-        <p class="muted">أذكارك معك، في كل وقت</p>
+      <aside class="sidebar" id="sidebar" aria-label="القائمة الجانبية">
+        <div class="sidebar-head">
+          <div>
+            <div class="logo">✦ طمأنينة</div>
+            <p class="muted">أذكارك معك، في كل وقت</p>
+          </div>
+          <button
+            id="drawerClose"
+            class="drawer-close"
+            type="button"
+            aria-label="إغلاق القائمة"
+          >
+            ✕
+          </button>
+        </div>
 
         <div class="nav-title">مساحتك</div>
         <nav id="mainNav" class="nav-list" aria-label="التنقل الرئيسي"></nav>
+
+        <div class="nav-title">القرآن والأسماء</div>
+        <nav id="extraNav" class="nav-list" aria-label="القرآن وأسماء الله"></nav>
 
         <div class="nav-title">مكتبة الأذكار</div>
         <nav id="categoryNav" class="nav-list" aria-label="أقسام الأذكار"></nav>
       </aside>
 
+      <div id="scrim" class="scrim" hidden></div>
+
       <main class="main">
         <header class="topbar">
+          <button
+            id="menuButton"
+            class="menu-btn"
+            type="button"
+            aria-label="فتح القائمة"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
           <button id="backButton" type="button" aria-label="رجوع" hidden>›</button>
           <div class="topbar-title">
             <strong id="pageTitle">الرئيسية</strong>
@@ -45,8 +72,6 @@
           <div id="prayerTimes"></div>
         </section>
         <section id="view" tabindex="-1"></section>
-
-
 
         <footer>
           طمأنينة — مكتبة مختارة قابلة للتوسعة.
@@ -109,8 +134,6 @@
         <button class="primary" type="submit">حفظ الإضافة</button>
       </form>
     </dialog>
-
-    <nav id="tabBar" class="tabbar" aria-label="التنقل السريع"></nav>
 
     <input id="importFile" type="file" accept="application/json,.json" hidden />
     <div id="toast" role="status" hidden></div>
