@@ -1033,6 +1033,7 @@ function updateDate() {
   function renderNavigation() {
     $("mainNav").replaceChildren();
     if ($("extraNav")) $("extraNav").replaceChildren();
+    if ($("prayerNav")) $("prayerNav").replaceChildren();
     $("categoryNav").replaceChildren();
 
   
@@ -1046,6 +1047,12 @@ function updateDate() {
       const node = button(`${icon} ${title}`, () => navigate(id));
       node.setAttribute("aria-pressed", String(currentPage === id));
       if ($("extraNav")) $("extraNav").append(node);
+    }
+
+    for (const [id, title, icon] of PRAYER_PAGES) {
+      const node = button(`${icon} ${title}`, () => navigate(id));
+      node.setAttribute("aria-pressed", String(currentPage === id));
+      if ($("prayerNav")) $("prayerNav").append(node);
     }
 
     for (const [id, title, icon] of CATEGORIES) {
@@ -1068,7 +1075,7 @@ function updateDate() {
   function pageTitle() {
     if (currentPage === "category") return catInfo(currentCategory)[1];
     if (currentPage === "surah") return `سورة ${surahInfo(currentSurah).name}`;
-    return [...PAGES, ...EXTRA_PAGES]
+    return [...PAGES, ...EXTRA_PAGES, ...PRAYER_PAGES]
       .find(page => page[0] === currentPage)?.[1] || "طمأنينة";
   }
   
@@ -1092,6 +1099,12 @@ function updateDate() {
     const back = $("backButton");
     if (back) back.hidden = currentPage === "home";
     $("view").replaceChildren();
+
+    /* v4: صفحات مستقلة (الأذان، القبلة) تُرسم من v4.js */
+    if (window.V4 && window.V4.pages && window.V4.pages[currentPage]) {
+      window.V4.pages[currentPage]();
+      return;
+    }
   
     switch (currentPage) {
       case "home": renderHome(); break;
@@ -2046,6 +2059,12 @@ const EXTRA_PAGES = [
   ["asma", "أسماء الله الحسنى", "✨"]
 ];
 
+/* v4: صفحات الصلاة (الأذان والقبلة) */
+const PRAYER_PAGES = [
+  ["adhan", "الأذان والتنبيهات", "🔔"],
+  ["qibla", "اتجاه القبلة", "🧭"]
+];
+
 const sidebarEl = $("sidebar");
 const scrimEl = $("scrim");
 const menuButtonEl = $("menuButton");
@@ -2434,6 +2453,12 @@ function renderSurahPage() {
     list.append(verse);
   });
   article.append(list);
+
+  /* v4: مشغّل التلاوة والتفسير */
+  if (window.V4 && window.V4.decorateSurah) {
+    window.V4.decorateSurah(article, currentSurah);
+  }
+
   view.append(article);
 
   if (pendingAyah) {
