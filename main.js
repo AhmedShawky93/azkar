@@ -15,6 +15,10 @@ const CATEGORIES = [
   ["travel", "السفر والركوب", "◇"],
   ["distress", "الهم والكرب", "♡"],
   ["illness", "المرض والعيادة", "✚"],
+  ["funeral", "أدعية الميت والتعزية", "🕊"],
+  ["hajj", "الحج والعمرة", "🕋"],
+  ["family", "الأهل والذرية", "🏡"],
+
   ["weather", "المطر والرياح", "☁"],
   ["daily", "أذكار جامعة", "✦"],
   ["quranDua", "أدعية قرآنية", "📖"],
@@ -637,6 +641,68 @@ add("rizq-spend", "rizq", "الإنفاق",
   "قُلْ إِنَّ رَبِّي يَبْسُطُ الرِّزْقَ لِمَنْ يَشَاءُ مِنْ عِبَادِهِ وَيَقْدِرُ لَهُ ۚ وَمَا أَنْفَقْتُمْ مِنْ شَيْءٍ فَهُوَ يُخْلِفُهُ ۖ وَهُوَ خَيْرُ الرَّازِقِينَ",
   "سورة سبأ، الآية 39", 1, "", "https://quran.com/34/39");
 
+
+/* ===================== v3: أقسام إضافية (الميت، الحج، الأهل) ===================== */
+
+add("funeral-janaza", "funeral", "الدعاء للميت في الصلاة عليه",
+  "اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ، وَنَقِّهِ مِنَ الْخَطَايَا كَمَا يُنَقَّى الثَّوْبُ الْأَبْيَضُ مِنَ الدَّنَسِ، وَأَبْدِلْهُ دَارًا خَيْرًا مِنْ دَارِهِ، وَأَهْلًا خَيْرًا مِنْ أَهْلِهِ، وَزَوْجًا خَيْرًا مِنْ زَوْجِهِ، وَأَدْخِلْهُ الْجَنَّةَ، وَأَعِذْهُ مِنْ عَذَابِ الْقَبْرِ وَمِنْ عَذَابِ النَّارِ.",
+  "صحيح مسلم ٩٦٣", 1,
+  "تُقال في صلاة الجنازة، ويُذكَّر فيها الميت بضمير الغائب.");
+
+add("funeral-all", "funeral", "اللهم اغفر لحينا وميتنا",
+  "اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا، وَشَاهِدِنَا وَغَائِبِنَا، وَصَغِيرِنَا وَكَبِيرِنَا، وَذَكَرِنَا وَأُنْثَانَا. اللَّهُمَّ مَنْ أَحْيَيْتَهُ مِنَّا فَأَحْيِهِ عَلَى الْإِسْلَامِ، وَمَنْ تَوَفَّيْتَهُ مِنَّا فَتَوَفَّهُ عَلَى الْإِيمَانِ، اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَهُ وَلَا تُضِلَّنَا بَعْدَهُ.",
+  "سنن ابن ماجه ١٤٩٨، وصححه الألباني", 1, "");
+
+add("funeral-tazia", "funeral", "دعاء التعزية",
+  "إِنَّ لِلَّهِ مَا أَخَذَ، وَلَهُ مَا أَعْطَى، وَكُلُّ شَيْءٍ عِنْدَهُ بِأَجَلٍ مُسَمًّى... فَلْتَصْبِرْ وَلْتَحْتَسِبْ.",
+  "صحيح البخاري ١٢٨٤ وصحيح مسلم ٩٢٣", 1,
+  "ويُقال للمُعزَّى: أعظم الله أجرك، وأحسن عزاءك، وغفر لميتك.");
+
+add("funeral-qabr", "funeral", "بعد دفن الميت",
+  "اللَّهُمَّ اغْفِرْ لَهُ، اللَّهُمَّ ثَبِّتْهُ.",
+  "سنن أبي داود ٣٢٢١، وصححه الألباني", 1,
+  "كان النبي ﷺ إذا فرغ من دفن الميت وقف عليه فقال: استغفروا لأخيكم وسلوا له التثبيت، فإنه الآن يُسأل.");
+
+add("funeral-ziyara", "funeral", "دعاء زيارة القبور",
+  "السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَاحِقُونَ، أَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ.",
+  "صحيح مسلم ٩٧٥", 1, "");
+
+add("hajj-talbiya", "hajj", "التلبية",
+  "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ.",
+  "صحيح البخاري ١٥٤٩ وصحيح مسلم ١١٨٤", 1,
+  "تُقال من الإحرام، ويُكثر منها المحرم حتى يشرع في الطواف.");
+
+add("hajj-yamani", "hajj", "بين الركن اليماني والحجر الأسود",
+  "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.",
+  "سنن أبي داود ١٨٩٢، وحسنه الألباني · البقرة ٢٠١", 1, "",
+  "https://quran.com/2/201");
+
+add("hajj-arafah", "hajj", "دعاء يوم عرفة",
+  "خَيْرُ الدُّعَاءِ دُعَاءُ يَوْمِ عَرَفَةَ، وَخَيْرُ مَا قُلْتُ أَنَا وَالنَّبِيُّونَ مِنْ قَبْلِي: لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
+  "سنن الترمذي ٣٥٨٥، وحسنه الألباني", 1, "");
+
+add("family-married", "family", "الدعاء للمتزوج",
+  "بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ.",
+  "سنن أبي داود ٢١٣٠ والترمذي ١٠٩١", 1, "");
+
+add("family-newborn", "family", "تهنئة المولود",
+  "بَارَكَ اللَّهُ لَكَ فِي الْمَوْهُوبِ لَكَ، وَشَكَرْتَ الْوَاهِبَ، وَبَلَغَ أَشُدَّهُ، وَرُزِقْتَ بِرَّهُ.",
+  "الأذكار للنووي", 1,
+  "ويرد المُهنَّأ: بارك الله لك وبارك عليك، وجزاك الله خيرًا، ورزقك الله مثله، وأجزَل ثوابك.");
+
+add("family-children", "family", "تعويذ الأولاد",
+  "أُعِيذُكُمَا بِكَلِمَاتِ اللَّهِ التَّامَّةِ، مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ.",
+  "صحيح البخاري ٣٣٧١", 1,
+  "كان النبي ﷺ يعوذ بها الحسن والحسين رضي الله عنهما.");
+
+add("family-before", "family", "قبل إتيان الزوجة",
+  "بِسْمِ اللَّهِ، اللَّهُمَّ جَنِّبْنَا الشَّيْطَانَ، وَجَنِّبِ الشَّيْطَانَ مَا رَزَقْتَنَا.",
+  "صحيح البخاري ١٤١ وصحيح مسلم ١٤٣٤", 1, "");
+
+add("family-wife-quran", "family", "دعاء الزوج والذرية",
+  "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا.",
+  "الفرقان ٧٤", 1, "", "https://quran.com/25/74");
+
 /* ===================== الأدوات الأساسية ===================== */
 
 const $ = id => document.getElementById(id);
@@ -732,7 +798,10 @@ function defaults() {
     font: 24,
     hideCompleted: false,
     vibration: false,
+    quran: null,
+    v3: true,
     history: {}
+
   };
 }
 
@@ -747,6 +816,22 @@ function cleanState(raw) {
   clean.goal = safeInt(raw.goal, 100, 1, 100000);
   clean.hideCompleted = raw.hideCompleted === true;
   clean.vibration = raw.vibration === true;
+
+  /* ترقية v3: الأذكار المكتملة تبقى ظاهرة افتراضيًا */
+  if (raw.v3 !== true) {
+    clean.hideCompleted = false;
+    clean.v3 = true;
+  }
+
+  if (raw.quran && Number.isSafeInteger(raw.quran.surah) &&
+      raw.quran.surah >= 1 && raw.quran.surah <= 114) {
+    clean.quran = {
+      surah: raw.quran.surah,
+      ayah: safeInt(raw.quran.ayah, 1, 1, 300),
+      at: typeof raw.quran.at === "string" ? raw.quran.at.slice(0, 40) : ""
+    };
+  }
+
 
   const usedIds = new Set(DB.map(item => item.id));
 
@@ -931,6 +1016,7 @@ function updateDate() {
     currentPage = page;
     currentCategory = category;
     searchQuery = "";
+    closeDrawer();
     render();
     $("view").focus({ preventScroll: true });
     scrollToView();
@@ -946,14 +1032,22 @@ function updateDate() {
   
   function renderNavigation() {
     $("mainNav").replaceChildren();
+    if ($("extraNav")) $("extraNav").replaceChildren();
     $("categoryNav").replaceChildren();
+
   
     for (const [id, title, icon] of PAGES) {
       const node = button(`${icon} ${title}`, () => navigate(id));
       node.setAttribute("aria-pressed", String(currentPage === id));
       $("mainNav").append(node);
     }
-  
+
+    for (const [id, title, icon] of EXTRA_PAGES) {
+      const node = button(`${icon} ${title}`, () => navigate(id));
+      node.setAttribute("aria-pressed", String(currentPage === id));
+      if ($("extraNav")) $("extraNav").append(node);
+    }
+
     for (const [id, title, icon] of CATEGORIES) {
       const node = button("", () => navigate("category", id));
       node.append(
@@ -969,33 +1063,13 @@ function updateDate() {
     }
   }
 
-  /* شريط التنقل السفلي (الموبايل) */
-  const TABS = [
-    ["home", "الرئيسية"],
-    ["library", "الأذكار"],
-    ["routine", "وردي"],
-    ["favorites", "المفضلة"],
-    ["tasbih", "السبحة"]
-  ];
 
-  function renderTabBar() {
-    const bar = $("tabBar");
-    if (!bar) return;
-    bar.replaceChildren();
-
-    for (const [id, title] of TABS) {
-      const node = button(title, () => navigate(id));
-      const active = currentPage === id ||
-        (id === "library" && currentPage === "category");
-      node.setAttribute("aria-pressed", String(active));
-      node.setAttribute("aria-current", active ? "page" : "false");
-      bar.append(node);
-    }
-  }
   
   function pageTitle() {
     if (currentPage === "category") return catInfo(currentCategory)[1];
-    return PAGES.find(page => page[0] === currentPage)?.[1] || "طمأنينة";
+    if (currentPage === "surah") return `سورة ${surahInfo(currentSurah).name}`;
+    return [...PAGES, ...EXTRA_PAGES]
+      .find(page => page[0] === currentPage)?.[1] || "طمأنينة";
   }
   
   function render() {
@@ -1003,8 +1077,12 @@ function updateDate() {
     updateDate();
     applyAppearance();
     renderNavigation();
-    renderTabBar();
+
   
+    if (currentPage === "surah") {
+      currentSurah = Math.min(114, Math.max(1, Number(currentCategory) || 1));
+    }
+
     $("pageTitle").textContent = pageTitle();
     document.title = `${pageTitle()} | طمأنينة`;
 
@@ -1020,6 +1098,9 @@ function updateDate() {
       case "tasbih": renderTasbih(); break;
       case "stats": renderStats(); break;
       case "settings": renderSettings(); break;
+      case "quran": renderQuran(); break;
+      case "surah": renderSurahPage(); break;
+      case "asma": renderAsma(); break;
       default: renderLibrary();
     }
   }
@@ -1042,11 +1123,20 @@ function updateDate() {
     const top = element("div", "card-head");
     const titleWrap = element("div");
   
-    titleWrap.append(
-      element("span", "pill",
-        item.personal ? "محتوى شخصي" : catInfo(item.cat)[1]),
-      element("h3", "", item.title)
-    );
+    const pills = element("div", "card-pills");
+    pills.append(element("span", "pill",
+      item.personal ? "محتوى شخصي" : catInfo(item.cat)[1]));
+
+    const donePill = element("span", "pill done", "تم ✓");
+    donePill.hidden = true;
+    pills.append(donePill);
+    titleWrap.append(pills);
+
+    /* لا نعرض العنوان إن كان هو نفسه بداية نص الذكر */
+    if (!titleRepeatsText(item)) {
+      titleWrap.append(element("h3", "", item.title));
+    }
+
   
     const favorite = button("", () => {
       const exists = state.favorites.includes(item.id);
@@ -1172,6 +1262,7 @@ function updateDate() {
       const inRoutine = state.routine.includes(item.id);
   
       card.classList.toggle("completed", done);
+      donePill.hidden = !done;
       favorite.textContent = isFavorite ? "★" : "☆";
       favorite.setAttribute("aria-pressed", String(isFavorite));
       favorite.setAttribute("aria-label",
@@ -1252,7 +1343,7 @@ function updateDate() {
     toolbar.append(search, button("＋ إضافة شخصية", openAddDialog));
     view.append(toolbar);
   
-    const controls = element("div", "row between");
+    const controls = element("div", "row between list-controls");
     const summary = element("p", "muted");
     const buttons = element("div", "row");
   
@@ -1277,19 +1368,7 @@ function updateDate() {
     controls.append(summary, buttons);
     view.append(controls);
 
-    if (currentPage === "library" || currentPage === "category") {
-      const chips = element("div", "chips");
-      chips.setAttribute("aria-label", "أقسام الأذكار");
 
-      for (const [id, title, icon] of CATEGORIES) {
-        const chip = button(`${icon} ${title}`, () => navigate("category", id));
-        chip.setAttribute("aria-pressed", String(
-          currentPage === "category" && currentCategory === id
-        ));
-        chips.append(chip);
-      }
-      view.append(chips);
-    }
   
     const grid = element("div", "grid");
     view.append(grid);
@@ -1371,6 +1450,7 @@ function updateDate() {
   
     const quick = element("div", "row");
     quick.append(
+      button("📖 القرآن الكريم", () => navigate("quran")),
       button("☀ أذكار الصباح", () => navigate("category", "morning")),
       button("☾ أذكار المساء", () => navigate("category", "evening")),
       button("◉ افتح السبحة", () => navigate("tasbih"))
@@ -1845,7 +1925,11 @@ function updateDate() {
   const backButtonEl = $("backButton");
   if (backButtonEl) {
     backButtonEl.addEventListener("click", () => {
-      navigate(currentPage === "category" ? "library" : "home");
+      navigate(
+        currentPage === "surah" ? "quran"
+          : currentPage === "category" ? "library"
+            : "home"
+      );
     });
   }
 
@@ -1955,7 +2039,510 @@ function updateDate() {
     if (checkDay()) render();
   }, 30000);
   
-  /* ===================== التشغيل ===================== */
+  /* ===================== v3: السايد بار (درج الموبايل) ===================== */
+
+const EXTRA_PAGES = [
+  ["quran", "القرآن الكريم", "📖"],
+  ["asma", "أسماء الله الحسنى", "✨"]
+];
+
+const sidebarEl = $("sidebar");
+const scrimEl = $("scrim");
+const menuButtonEl = $("menuButton");
+const drawerCloseEl = $("drawerClose");
+
+function openDrawer() {
+  if (!sidebarEl) return;
+  sidebarEl.classList.add("open");
+  document.body.classList.add("drawer-open");
+  if (scrimEl) scrimEl.hidden = false;
+  if (menuButtonEl) menuButtonEl.setAttribute("aria-expanded", "true");
+  if (drawerCloseEl) drawerCloseEl.focus({ preventScroll: true });
+}
+
+function closeDrawer() {
+  if (!sidebarEl || !sidebarEl.classList.contains("open")) return;
+  sidebarEl.classList.remove("open");
+  document.body.classList.remove("drawer-open");
+  if (scrimEl) scrimEl.hidden = true;
+  if (menuButtonEl) menuButtonEl.setAttribute("aria-expanded", "false");
+}
+
+if (menuButtonEl) menuButtonEl.addEventListener("click", openDrawer);
+if (drawerCloseEl) drawerCloseEl.addEventListener("click", closeDrawer);
+if (scrimEl) scrimEl.addEventListener("click", closeDrawer);
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeDrawer();
+});
+window.addEventListener("resize", () => {
+  if (window.innerWidth >= 1000) closeDrawer();
+});
+
+/* ===================== v3: أرقام عربية وأدوات ===================== */
+
+const ARABIC_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+
+function arabicDigits(value) {
+  return String(value).replace(/[0-9]/g, d => ARABIC_DIGITS[Number(d)]);
+}
+
+/* هل عنوان البطاقة هو نفسه بداية نص الذكر؟ (حتى لا يُقرأ مرتين) */
+function titleRepeatsText(item) {
+  const clean = value => normalize(String(value || ""))
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const title = clean(item.title);
+  const text = clean(item.text);
+  if (!title || !text) return false;
+
+  const words = title.split(" ");
+  const prefix = words.slice(0, Math.min(3, words.length)).join(" ");
+  return text.startsWith(prefix);
+}
+
+const SURAH_META = "1|الفاتحة|7|m,2|البقرة|286|d,3|آل عمران|200|d,4|النساء|176|d,5|المائدة|120|d,6|الأنعام|165|m,7|الأعراف|206|m,8|الأنفال|75|d,9|التوبة|129|d,10|يونس|109|m,11|هود|123|m,12|يوسف|111|m,13|الرعد|43|d,14|ابراهيم|52|m,15|الحجر|99|m,16|النحل|128|m,17|الإسراء|111|m,18|الكهف|110|m,19|مريم|98|m,20|طه|135|m,21|الأنبياء|112|m,22|الحج|78|d,23|المؤمنون|118|m,24|النور|64|d,25|الفرقان|77|m,26|الشعراء|227|m,27|النمل|93|m,28|القصص|88|m,29|العنكبوت|69|m,30|الروم|60|m,31|لقمان|34|m,32|السجدة|30|m,33|الأحزاب|73|d,34|سبإ|54|m,35|فاطر|45|m,36|يس|83|m,37|الصافات|182|m,38|ص|88|m,39|الزمر|75|m,40|غافر|85|m,41|فصلت|54|m,42|الشورى|53|m,43|الزخرف|89|m,44|الدخان|59|m,45|الجاثية|37|m,46|الأحقاف|35|m,47|محمد|38|d,48|الفتح|29|d,49|الحجرات|18|d,50|ق|45|m,51|الذاريات|60|m,52|الطور|49|m,53|النجم|62|m,54|القمر|55|m,55|الرحمن|78|d,56|الواقعة|96|m,57|الحديد|29|d,58|المجادلة|22|d,59|الحشر|24|d,60|الممتحنة|13|d,61|الصف|14|d,62|الجمعة|11|d,63|المنافقون|11|d,64|التغابن|18|d,65|الطلاق|12|d,66|التحريم|12|d,67|الملك|30|m,68|القلم|52|m,69|الحاقة|52|m,70|المعارج|44|m,71|نوح|28|m,72|الجن|28|m,73|المزمل|20|m,74|المدثر|56|m,75|القيامة|40|m,76|الانسان|31|d,77|المرسلات|50|m,78|النبإ|40|m,79|النازعات|46|m,80|عبس|42|m,81|التكوير|29|m,82|الإنفطار|19|m,83|المطففين|36|m,84|الإنشقاق|25|m,85|البروج|22|m,86|الطارق|17|m,87|الأعلى|19|m,88|الغاشية|26|m,89|الفجر|30|m,90|البلد|20|m,91|الشمس|15|m,92|الليل|21|m,93|الضحى|11|m,94|الشرح|8|m,95|التين|8|m,96|العلق|19|m,97|القدر|5|m,98|البينة|8|d,99|الزلزلة|8|d,100|العاديات|11|m,101|القارعة|11|m,102|التكاثر|8|m,103|العصر|3|m,104|الهمزة|9|m,105|الفيل|5|m,106|قريش|4|m,107|الماعون|7|m,108|الكوثر|3|m,109|الكافرون|6|m,110|النصر|3|d,111|المسد|5|m,112|الإخلاص|4|m,113|الفلق|5|m,114|الناس|6|m";
+const ASMA_NAMES = ["الرَّحْمَنُ", "الرَّحِيمُ", "الْمَلِكُ", "الْقُدُّوسُ", "السَّلاَمُ", "الْمُؤْمِنُ", "الْمُهَيْمِنُ", "الْعَزِيزُ", "الْجَبَّارُ", "الْمُتَكَبِّرُ", "الْخَالِقُ", "الْبَارِئُ", "الْمُصَوِّرُ", "الْغَفَّارُ", "الْقَهَّارُ", "الْوَهَّابُ", "الرَّزَّاقُ", "الْفَتَّاحُ", "اَلْعَلِيْمُ", "الْقَابِضُ", "الْبَاسِطُ", "الْخَافِضُ", "الرَّافِعُ", "الْمُعِزُّ", "المُذِلُّ", "السَّمِيعُ", "الْبَصِيرُ", "الْحَكَمُ", "الْعَدْلُ", "اللَّطِيفُ", "الْخَبِيرُ", "الْحَلِيمُ", "الْعَظِيمُ", "الْغَفُورُ", "الشَّكُورُ", "الْعَلِيُّ", "الْكَبِيرُ", "الْحَفِيظُ", "المُقيِت", "الْحسِيبُ", "الْجَلِيلُ", "الْكَرِيمُ", "الرَّقِيبُ", "الْمُجِيبُ", "الْوَاسِعُ", "الْحَكِيمُ", "الْوَدُودُ", "الْمَجِيدُ", "الْبَاعِثُ", "الشَّهِيدُ", "الْحَقُّ", "الْوَكِيلُ", "الْقَوِيُّ", "الْمَتِينُ", "الْوَلِيُّ", "الْحَمِيدُ", "الْمُحْصِي", "الْمُبْدِئُ", "الْمُعِيدُ", "الْمُحْيِي", "اَلْمُمِيتُ", "الْحَيُّ", "الْقَيُّومُ", "الْوَاجِدُ", "الْمَاجِدُ", "الْواحِدُ", "اَلاَحَدُ", "الصَّمَدُ", "الْقَادِرُ", "الْمُقْتَدِرُ", "الْمُقَدِّمُ", "الْمُؤَخِّرُ", "الأوَّلُ", "الآخِرُ", "الظَّاهِرُ", "الْبَاطِنُ", "الْوَالِي", "الْمُتَعَالِي", "الْبَرُّ", "التَّوَابُ", "الْمُنْتَقِمُ", "العَفُوُّ", "الرَّؤُوفُ", "مَالِكُ الْمُلْكِ", "ذُوالْجَلاَلِ وَالإكْرَامِ", "الْمُقْسِطُ", "الْجَامِعُ", "الْغَنِيُّ", "الْمُغْنِي", "اَلْمَانِعُ", "الضَّارَّ", "النَّافِعُ", "النُّورُ", "الْهَادِي", "الْبَدِيعُ", "اَلْبَاقِي", "الْوَارِثُ", "الرَّشِيدُ", "الصَّبُورُ"];
+
+const SURAHS = SURAH_META.split(",").map(row => {
+  const [n, name, ayahs, type] = row.split("|");
+  return { n: Number(n), name, ayahs: Number(ayahs), type };
+});
+
+function surahInfo(n) {
+  return SURAHS[n - 1] || SURAHS[0];
+}
+
+/* ===================== v3: نص القرآن (تحميل مرة واحدة ثم تخزين محلي) ===================== */
+
+const QURAN_SOURCES = [
+  "https://cdn.jsdelivr.net/npm/quran-json@3/dist/quran.json",
+  "https://unpkg.com/quran-json@3/dist/quran.json",
+  "https://api.alquran.cloud/v1/quran/quran-uthmani"
+];
+
+const QURAN_DB_NAME = "tamanina-quran";
+const QURAN_CACHE_KEY = "quran-v1";
+
+let quranData = null;
+let quranLoading = null;
+let quranError = "";
+
+function openQuranDB() {
+  return new Promise((resolve, reject) => {
+    if (!("indexedDB" in window)) { reject(new Error("no idb")); return; }
+    const request = indexedDB.open(QURAN_DB_NAME, 1);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains("text")) db.createObjectStore("text");
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function readQuranCache() {
+  try {
+    const db = await openQuranDB();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction("text", "readonly");
+      const get = tx.objectStore("text").get(QURAN_CACHE_KEY);
+      get.onsuccess = () => {
+        const value = get.result;
+        db.close();
+        resolve(Array.isArray(value) && value.length === 114 ? value : null);
+      };
+      get.onerror = () => { db.close(); reject(get.error); };
+    });
+  } catch {
+    return null;
+  }
+}
+
+async function writeQuranCache(data) {
+  try {
+    const db = await openQuranDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction("text", "readwrite");
+      tx.objectStore("text").put(data, QURAN_CACHE_KEY);
+      tx.oncomplete = () => { db.close(); resolve(); };
+      tx.onerror = () => { db.close(); reject(tx.error); };
+    });
+  } catch {
+    /* التخزين المحلي غير متاح: يعمل النص دون تخزين */
+  }
+}
+
+const BASMALA = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
+
+function normalizeQuran(payload) {
+  if (Array.isArray(payload) && payload.length === 114 && payload[0].verses) {
+    return payload.map(surah => ({
+      n: Number(surah.id),
+      name: String(surah.name || "").trim(),
+      ayahs: surah.verses.map(verse => String(verse.text || "").replace(/^\ufeff/, "").trim())
+    }));
+  }
+
+  const surahs = payload && payload.data && payload.data.surahs;
+  if (Array.isArray(surahs) && surahs.length === 114) {
+    return surahs.map(surah => {
+      const ayahs = surah.ayahs.map(ayah => String(ayah.text || "").replace(/^\ufeff/, "").trim());
+      /* هذه النسخة تُلحق البسملة بأول آية: تُفصل لتُعرض كما في المصحف */
+      if (surah.number !== 1 && surah.number !== 9 && ayahs[0] && ayahs[0].startsWith(BASMALA)) {
+        ayahs[0] = ayahs[0].slice(BASMALA.length).trim();
+      }
+      return {
+        n: Number(surah.number),
+        name: String(surah.name || "").replace(/^سُورَةُ\s*/, "").trim(),
+        ayahs
+      };
+    });
+  }
+
+  throw new Error("صيغة غير معروفة");
+}
+
+function ensureQuran() {
+  if (quranData) return Promise.resolve(quranData);
+  if (quranLoading) return quranLoading;
+
+  quranLoading = (async () => {
+    quranError = "";
+    const cached = await readQuranCache();
+    if (cached) {
+      quranData = cached;
+      return cached;
+    }
+
+    for (const url of QURAN_SOURCES) {
+      try {
+        const response = await fetch(url, { mode: "cors" });
+        if (!response.ok) continue;
+        const data = normalizeQuran(await response.json());
+        quranData = data;
+        writeQuranCache(data);
+        return data;
+      } catch {
+        /* المصدر التالي */
+      }
+    }
+
+    throw new Error("تعذر تحميل نص القرآن");
+  })();
+
+  return quranLoading.finally(() => { quranLoading = null; });
+}
+
+/* ===================== v3: صفحة القرآن ===================== */
+
+let currentSurah = 0;
+let pendingAyah = 0;
+let quranFilter = "";
+let quranScrollBound = false;
+
+function quranBookmark() {
+  return state.quran && state.quran.surah ? state.quran : null;
+}
+
+function saveQuranMark(surah, ayah) {
+  if (!surah || !ayah) return;
+  state.quran = { surah, ayah, at: new Date().toISOString() };
+  save();
+}
+
+function loadQuranThen(rerender) {
+  if (quranData) return;
+  ensureQuran()
+    .then(() => { if (rerender()) render(); })
+    .catch(() => {
+      quranError = "لم نتمكن من تحميل نص القرآن. تحقق من الاتصال ثم أعد المحاولة.";
+      if (rerender()) render();
+    });
+}
+
+function quranStatusBox() {
+  const box = element("div", "box quran-status");
+  if (quranError) {
+    box.append(
+      element("h3", "", "نص القرآن غير متاح الآن"),
+      element("p", "muted", quranError),
+      element("p", "muted",
+        "بقية الأذكار تعمل دون اتصال. بعد أول تحميل ناجح يُخزَّن النص على جهازك ويعمل دون إنترنت."),
+      button("إعادة المحاولة", () => {
+        quranError = "";
+        render();
+      }, "primary")
+    );
+    return box;
+  }
+  box.append(
+    element("h3", "", "جارٍ تحميل نص القرآن…"),
+    element("p", "muted",
+      "يُحمَّل النص كاملًا مرة واحدة، ثم يُخزَّن على جهازك ليعمل بعد ذلك دون اتصال."),
+    element("progress")
+  );
+  return box;
+}
+
+function renderQuran() {
+  const view = $("view");
+  const mark = quranBookmark();
+
+  if (mark) {
+    const info = surahInfo(mark.surah);
+    const card = element("section", "box quran-continue");
+    card.append(
+      element("span", "pill", "متابعة القراءة"),
+      element("h2", "", `سورة ${info.name}`),
+      element("p", "muted", `توقفت عند الآية ${arabicDigits(mark.ayah)}`)
+    );
+    const row = element("div", "row");
+    row.append(
+      button("أكمل من الموضع", () => {
+        pendingAyah = mark.ayah;
+        navigate("surah", String(mark.surah));
+      }, "primary"),
+      button("ابدأ السورة من أولها", () => {
+        pendingAyah = 0;
+        navigate("surah", String(mark.surah));
+      })
+    );
+    card.append(row);
+    view.append(card);
+  }
+
+  if (!quranData) {
+    view.append(quranStatusBox());
+    loadQuranThen(() => currentPage === "quran");
+  }
+
+  const toolbar = element("div", "toolbar");
+  const search = element("input");
+  search.type = "search";
+  search.placeholder = "ابحث باسم السورة أو رقمها…";
+  search.value = quranFilter;
+  search.setAttribute("aria-label", "البحث في أسماء السور");
+  toolbar.append(search);
+  view.append(heading("فهرس السور", "١١٤ سورة، اضغط سورة للقراءة."), toolbar);
+
+  const grid = element("div", "surah-grid");
+  view.append(grid);
+
+  function draw() {
+    grid.replaceChildren();
+    const query = normalize(quranFilter.trim());
+    const list = SURAHS.filter(surah =>
+      !query ||
+      normalize(surah.name).includes(query) ||
+      String(surah.n) === query.trim() ||
+      arabicDigits(surah.n) === query.trim()
+    );
+
+    for (const surah of list) {
+      const item = button("", () => {
+        pendingAyah = 0;
+        navigate("surah", String(surah.n));
+      }, "surah-item");
+      item.append(
+        element("span", "surah-num", arabicDigits(surah.n)),
+        element("span", "surah-name", surah.name),
+        element("small", "muted",
+          `${arabicDigits(surah.ayahs)} آية · ${surah.type === "d" ? "مدنية" : "مكية"}`)
+      );
+      if (quranBookmark() && quranBookmark().surah === surah.n) {
+        item.classList.add("marked");
+      }
+      grid.append(item);
+    }
+
+    if (!list.length) {
+      grid.append(element("p", "muted", "لا توجد سورة بهذا الاسم."));
+    }
+  }
+
+  search.addEventListener("input", () => {
+    quranFilter = search.value;
+    draw();
+  });
+
+  draw();
+
+  view.append(element("p", "note",
+    "نص القرآن بالرسم العثماني من «الموسوعة القرآنية» (quranenc.com)، يُحمَّل مرة واحدة ويُخزَّن على جهازك، ثم يعمل دون إنترنت."
+  ));
+}
+
+function renderSurahPage() {
+  const view = $("view");
+  const info = surahInfo(currentSurah);
+
+  if (!quranData) {
+    view.append(heading(`سورة ${info.name}`, ""));
+    view.append(quranStatusBox());
+    loadQuranThen(() => currentPage === "surah");
+    return;
+  }
+
+  const surah = quranData[currentSurah - 1] || quranData[0];
+  const article = element("article", "box surah");
+
+  const head = element("div", "surah-head");
+  head.append(
+    element("h2", "", `سورة ${info.name}`),
+    element("p", "muted",
+      `${info.type === "d" ? "مدنية" : "مكية"} · ${arabicDigits(info.ayahs)} آية`)
+  );
+
+  const nav = element("div", "surah-nav");
+  const prev = button("‹ السابقة", () => {
+    if (currentSurah > 1) { pendingAyah = 0; navigate("surah", String(currentSurah - 1)); }
+  });
+  const next = button("التالية ›", () => {
+    if (currentSurah < 114) { pendingAyah = 0; navigate("surah", String(currentSurah + 1)); }
+  });
+  prev.disabled = currentSurah <= 1;
+  next.disabled = currentSurah >= 114;
+
+  const markButton = button("حفظ الموضع", () => {
+    saveQuranMark(currentSurah, visibleAyah || 1);
+    toast(`تم حفظ الموضع: سورة ${info.name} — الآية ${arabicDigits(visibleAyah || 1)}`);
+    render();
+  });
+  nav.append(prev, markButton, next);
+  head.append(nav);
+  article.append(head);
+
+  if (currentSurah !== 1 && currentSurah !== 9) {
+    article.append(element("p", "basmala", BASMALA));
+  }
+
+  const list = element("div", "ayahs");
+  surah.ayahs.forEach((text, index) => {
+    const verse = element("p", "ayah");
+    verse.id = `ayah-${index + 1}`;
+    verse.append(
+      element("span", "ayah-text", text),
+      element("span", "ayah-num", arabicDigits(index + 1))
+    );
+    verse.dataset.ayah = String(index + 1);
+    verse.addEventListener("click", () => {
+      saveQuranMark(currentSurah, index + 1);
+      highlightAyah(index + 1);
+    });
+    list.append(verse);
+  });
+  article.append(list);
+  view.append(article);
+
+  if (pendingAyah) {
+    const target = pendingAyah;
+    pendingAyah = 0;
+    requestAnimationFrame(() => {
+      const node = document.getElementById(`ayah-${target}`);
+      if (node) {
+        const header = document.querySelector(".topbar");
+        const offset = (header ? header.offsetHeight : 0) + 12;
+        const top = node.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+        highlightAyah(target);
+      }
+    });
+  } else {
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  if (!quranScrollBound) {
+    quranScrollBound = true;
+    let timer;
+    window.addEventListener("scroll", () => {
+      if (currentPage !== "surah") return;
+      clearTimeout(timer);
+      timer = setTimeout(trackVisibleAyah, 220);
+    }, { passive: true });
+  }
+  trackVisibleAyah();
+}
+
+let visibleAyah = 1;
+
+function trackVisibleAyah() {
+  const header = document.querySelector(".topbar");
+  const line = (header ? header.offsetHeight : 0) + 60;
+  const nodes = document.querySelectorAll(".ayah");
+  for (const node of nodes) {
+    const rect = node.getBoundingClientRect();
+    if (rect.bottom > line) {
+      visibleAyah = Number(node.dataset.ayah) || 1;
+      return;
+    }
+  }
+}
+
+function highlightAyah(number) {
+  document.querySelectorAll(".ayah.marked").forEach(node => node.classList.remove("marked"));
+  const node = document.getElementById(`ayah-${number}`);
+  if (node) node.classList.add("marked");
+}
+
+/* ===================== v3: أسماء الله الحسنى ===================== */
+
+let asmaFilter = "";
+
+function renderAsma() {
+  const view = $("view");
+  view.append(heading("أسماء الله الحسنى",
+    "تسعة وتسعون اسمًا، كما في الحديث المتفق عليه في الصحيحين."));
+
+  const note = element("p", "note",
+    "قال رسول الله ﷺ: «إن لله تسعة وتسعين اسمًا، مائة إلا واحدًا، من أحصاها دخل الجنة». " +
+    "رواه البخاري (٢٧٣٦) ومسلم (٢٦٧٧). تعيين الأسماء في هذا الترتيب هو المتداول عن حديث الترمذي (٣٥٠٧)، " +
+    "وقد اختلف أهل العلم في تعيينها؛ فما هنا هو الترجيح الأشهر، وليس حصرًا لصفات الله."
+  );
+  view.append(note);
+
+  const toolbar = element("div", "toolbar");
+  const search = element("input");
+  search.type = "search";
+  search.placeholder = "ابحث في الأسماء…";
+  search.value = asmaFilter;
+  search.setAttribute("aria-label", "البحث في أسماء الله الحسنى");
+  toolbar.append(search);
+  view.append(toolbar);
+
+  const grid = element("div", "asma-grid");
+  view.append(grid);
+
+  function draw() {
+    grid.replaceChildren();
+    const query = normalize(asmaFilter.trim());
+    const matches = ASMA_NAMES.map((name, index) => ({ name, n: index + 1 }))
+      .filter(item => !query || normalize(item.name).includes(query));
+
+    for (const item of matches) {
+      const card = element("div", "asma-item");
+      card.append(
+        element("span", "asma-num", arabicDigits(item.n)),
+        element("strong", "", item.name)
+      );
+      grid.append(card);
+    }
+
+    if (!matches.length) grid.append(element("p", "muted", "لا يوجد اسم مطابق."));
+  }
+
+  search.addEventListener("input", () => {
+    asmaFilter = search.value;
+    draw();
+  });
+
+  draw();
+  view.append(element("p", "muted",
+    "لم تُضف معانٍ مختصرة للأسماء لأن شرحها يحتاج مصادر تفسير معتمدة؛ راجع كتب أسماء الله الحسنى الموثوقة."));
+}
+
+/* ===================== التشغيل ===================== */
   
   render();
   
