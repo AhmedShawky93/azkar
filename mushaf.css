@@ -101,7 +101,7 @@
 
 .surah .ayah {
   margin: 0;
-  padding: 0 4px;
+  padding: 0;
   border-radius: 0;
   line-height: var(--mushaf-step);
   font-family: "Amiri Quran", var(--read-font);
@@ -109,6 +109,34 @@
   color: var(--mushaf-ink);
   text-align: justify;
   text-justify: inter-word;
+}
+
+/* الصفحة المتصلة: الآيات كلمات متتابعة في فقرة واحدة، والميدالية داخلها */
+.surah .ayahs.flow {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.surah .ayahs.flow .ayah {
+  display: inline;
+  cursor: pointer;
+  /* الفاصل بين الآية والتي تليها مسافة واحدة، كما في المصحف */
+  padding-inline-end: 0.06em;
+}
+
+.surah .ayahs.flow .ayah .ayah-num {
+  margin-inline: 0.18em;
+}
+
+/* زر التفسير في الصفحة المتصلة يبقى علامة صغيرة لا تكسر السطر */
+.surah .ayahs.flow .v4-tafsir-btn {
+  display: inline-block;
+  margin-inline-start: 0.15em;
+  padding: 0 0.28em;
+  font-size: 0.5em;
+  line-height: 1.4;
+  vertical-align: super;
+  opacity: 0.55;
 }
 
 .surah .ayah.marked {

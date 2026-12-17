@@ -772,7 +772,12 @@
       });
 
       node.append(trigger);
-      node.after(panel);
+      /* في صفحة متصلة لا يُدرج الشرح وسط النص: يُضاف آخر الصفحة */
+      if (article.querySelector(".ayahs.flow")) {
+        article.append(panel);
+      } else {
+        node.after(panel);
+      }
     });
   }
 

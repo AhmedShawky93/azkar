@@ -2465,9 +2465,10 @@ function renderSurahPage() {
     article.append(element("p", "basmala", BASMALA));
   }
 
-  const list = element("div", "ayahs");
+  /* الآيات تتدفق متصلة كما في صفحة المصحف، لا سطرًا لكل آية */
+  const list = element("div", "ayahs flow");
   surah.ayahs.forEach((text, index) => {
-    const verse = element("p", "ayah");
+    const verse = element("span", "ayah");
     verse.id = `ayah-${index + 1}`;
     verse.append(
       element("span", "ayah-text", text),
