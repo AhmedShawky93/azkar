@@ -2142,7 +2142,7 @@ const QURAN_SOURCES = [
 ];
 
 const QURAN_DB_NAME = "tamanina-quran";
-const QURAN_CACHE_KEY = "quran-v1";
+const QURAN_CACHE_KEY = "quran-v2";
 
 let quranData = null;
 let quranLoading = null;
@@ -2195,6 +2195,34 @@ async function writeQuranCache(data) {
 
 const BASMALA = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
 
+/* يُقارن النص بعد إسقاط التشكيل وأشكال الألف، فالبسملة تُكتب في المصادر
+   بصورتين: «بِسْمِ اللَّهِ» و«بِسْمِ ٱللَّهِ». */
+const BASMALA_BARE = "بسماللهالرحمنالرحيم";
+const ARABIC_MARK = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/;
+
+function bareArabic(text) {
+  return String(text || "")
+    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "")
+    .replace(/[ٱأإآا]/g, "ا")
+    .replace(/\s+/g, "");
+}
+
+/* يحذف البسملة من أول آية إن كانت ملتصقة بها، ويترك النص كما هو إن لم تكن. */
+function stripBasmala(text) {
+  const source = String(text || "");
+  if (!bareArabic(source).startsWith(BASMALA_BARE)) return source;
+  let seen = 0;
+  let index = 0;
+  for (; index < source.length && seen < BASMALA_BARE.length; index++) {
+    const char = source[index];
+    if (ARABIC_MARK.test(char) || /\s/.test(char)) continue;
+    seen++;
+  }
+  /* ما بعد آخر حرف من البسملة قد يكون تشكيلًا له أو مسافة */
+  while (index < source.length && (ARABIC_MARK.test(source[index]) || /\s/.test(source[index]))) index++;
+  return source.slice(index);
+}
+
 function normalizeQuran(payload) {
   if (Array.isArray(payload) && payload.length === 114 && payload[0].verses) {
     return payload.map(surah => ({
@@ -2208,9 +2236,9 @@ function normalizeQuran(payload) {
   if (Array.isArray(surahs) && surahs.length === 114) {
     return surahs.map(surah => {
       const ayahs = surah.ayahs.map(ayah => String(ayah.text || "").replace(/^\ufeff/, "").trim());
-      /* هذه النسخة تُلحق البسملة بأول آية: تُفصل لتُعرض كما في المصحف */
-      if (surah.number !== 1 && surah.number !== 9 && ayahs[0] && ayahs[0].startsWith(BASMALA)) {
-        ayahs[0] = ayahs[0].slice(BASMALA.length).trim();
+      /* هذه النسخة تُلحق البسملة بأول آية: تُفصل لتُعرض مرة واحدة كما في المصحف */
+      if (surah.number !== 1 && surah.number !== 9 && ayahs[0]) {
+        ayahs[0] = stripBasmala(ayahs[0]);
       }
       return {
         n: Number(surah.number),
