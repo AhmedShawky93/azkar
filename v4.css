@@ -114,11 +114,14 @@
   font-weight: 700;
   text-anchor: middle;
 }
-.v4-needle {
+.v4-rose,
+.v4-qibla-mark {
   transform-box: view-box;
   transform-origin: 110px 110px;
-  transition: transform .18s ease-out;
 }
+.v4-rose { transition: transform .1s linear }
+.v4-qibla-mark { transition: transform .28s ease-out }
+.v4-index { fill: var(--accent) }
 .v4-arrow { fill: var(--accent) }
 .v4-kaaba { fill: #111; stroke: var(--surface); stroke-width: 2 }
 [data-theme="dark"] .v4-kaaba { fill: #e3ba71; stroke: var(--surface) }

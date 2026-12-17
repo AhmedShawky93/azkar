@@ -513,6 +513,7 @@
 
   /* ===================== اتجاه القبلة ===================== */
 
+  /* الزاوية من الشمال الحقيقي إلى الكعبة (دائرة عظمى). */
   function qiblaBearing(lat, lng) {
     const toRad = deg => deg * Math.PI / 180;
     const p1 = toRad(lat);
@@ -541,6 +542,8 @@
     return names[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
   }
 
+  /* الوردة تدور مع اتجاه الجهاز، وعلامة القبلة مثبّتة عليها عند زاوية القبلة،
+     فتشير دائمًا إلى القبلة في العالم. المؤشر في الأعلى هو اتجاه الهاتف. */
   const COMPASS_MARKUP = (() => {
     let ticks = "";
     for (let i = 0; i < 72; i++) {
@@ -557,15 +560,18 @@
     }
     return '<svg viewBox="0 0 220 220" class="v4-compass-svg" aria-hidden="true">' +
       '<circle cx="110" cy="110" r="102" class="v4-ring"/>' +
+      '<g class="v4-rose">' +
       ticks +
       '<text x="110" y="30" class="v4-dir">ش</text>' +
       '<text x="110" y="200" class="v4-dir">ج</text>' +
       '<text x="18" y="116" class="v4-dir">غ</text>' +
       '<text x="196" y="116" class="v4-dir">ق</text>' +
-      '<g class="v4-needle">' +
-      '<rect x="103" y="16" width="14" height="14" rx="2" class="v4-kaaba"/>' +
-      '<path d="M110 34 L121 106 L110 118 L99 106 Z" class="v4-arrow"/>' +
+      '<g class="v4-qibla-mark">' +
+      '<rect x="103" y="14" width="14" height="14" rx="2" class="v4-kaaba"/>' +
+      '<path d="M110 32 L121 106 L110 118 L99 106 Z" class="v4-arrow"/>' +
       '</g>' +
+      '</g>' +
+      '<path d="M110 2 L103 -6 L117 -6 Z" class="v4-index"/>' +
       '<circle cx="110" cy="110" r="7" class="v4-hub"/>' +
       '</svg>';
   })();
@@ -573,117 +579,231 @@
   function renderQiblaPage() {
     const view = $("view");
     view.append(heading("اتجاه القبلة",
-      "الزاوية من الشمال إلى الكعبة، مع بوصلة تعمل إذا كان جهازك يدعمها."));
+      "الزاوية من الشمال الحقيقي إلى الكعبة، مع بوصلة تدور مع الجهاز."));
 
     const box = element("section", "box v4-qibla");
     const compass = element("div", "v4-compass");
     compass.innerHTML = COMPASS_MARKUP;
-    const needle = compass.querySelector(".v4-needle");
+    const rose = compass.querySelector(".v4-rose");
+    const mark = compass.querySelector(".v4-qibla-mark");
 
     const bearingValue = element("strong", "v4-bearing", "—");
     const bearingNote = element("p", "muted v4-bearing-note",
-      "اضغط «استخدم موقعي» لحساب الزاوية من مكانك.");
+      "اضغط «حدد موقعي» لحساب الزاوية من مكانك.");
     const readout = element("div", "v4-readout");
     readout.append(bearingValue, bearingNote);
 
     const status = element("p", "v4-status muted", "");
     const actions = element("div", "row");
-    const locateBtn = button("استخدم موقعي", locate, "primary");
-    const compassBtn = button("تشغيل البوصلة", enableCompass);
-    compassBtn.hidden = true;
-    actions.append(locateBtn, compassBtn);
+    const startBtn = button("حدد موقعي والبوصلة", start, "primary");
+    actions.append(startBtn);
 
     box.append(compass, readout, actions, status);
     view.append(box);
 
     view.append(element("p", "note",
-      "حساب الزاوية رياضي من إحداثياتك إلى إحداثيات الكعبة، ولا يحتاج إنترنت. " +
-      "البوصلة المغناطيسية في الهواتف تحتاج معايرة: حرّك الهاتف على شكل ∞ بعيدًا عن المعادن. " +
-      "لو لم تظهر البوصلة فاستخدم الزاوية الرقمية مع بوصلة عادية."));
+      "الزاوية تُحسب رياضيًا من إحداثياتك إلى الكعبة، من الشمال الحقيقي. " +
+      "بوصلة الهاتف تقيس الشمال المغناطيسي، والتطبيق يصحّح الفرق (الانحراف المغناطيسي) " +
+      "حسب مكانك. لو ضعفت القراءة، حرّك الهاتف على شكل ∞ بعيدًا عن المعادن."));
 
     let position = null;
-    let deviceHeading = null;
+    let locationAccuracy = null;
+    let declination = 0;
+    let magneticHeading = null;
+    let listening = false;
+    let gotReading = false;
+    let started = false;
+    let lastPaintedHeading = null;
+    let roseAngle = 0;
+    let markAngle = 0;
+    let weakAccuracy = false;
+
+    const reduceMotion = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* أقصر طريق بين زاويتين، حتى لا تدور الوردة دورة كاملة عند عبور ٣٦٠°. */
+    function turnTo(current, target) {
+      const delta = ((target - current) % 360 + 540) % 360 - 180;
+      return current + delta;
+    }
+
+    function screenAngle() {
+      const a = (window.screen && window.screen.orientation &&
+        typeof window.screen.orientation.angle === "number")
+        ? window.screen.orientation.angle
+        : (typeof window.orientation === "number" ? window.orientation : 0);
+      return ((a % 360) + 360) % 360;
+    }
+
+    function trueHeading() {
+      if (magneticHeading === null) return null;
+      return (magneticHeading + declination + screenAngle() + 720) % 360;
+    }
+
+    function setTransform(el, angle) {
+      el.style.transform = "rotate(" + angle.toFixed(1) + "deg)";
+    }
+
+    /* الرسم مباشرة عند كل قراءة، مع تجاهل التغيّرات الأصغر من ثلث درجة
+       حتى لا يهتز السهم مع ضجيج المستشعر. */
+    function queuePaint() {
+      const heading = trueHeading();
+      if (heading !== null && lastPaintedHeading !== null &&
+        Math.abs(((heading - lastPaintedHeading) % 360 + 540) % 360 - 180) < 0.3) {
+        return;
+      }
+      lastPaintedHeading = heading;
+      paint();
+    }
 
     function paint() {
       if (!position) return;
       const bearing = qiblaBearing(position.lat, position.lng);
       bearingValue.textContent = arabicDigits(bearing.toFixed(0)) + "°";
+
       const distance = haversine(position.lat, position.lng, KAABA.lat, KAABA.lng);
-      bearingNote.textContent = "من " + cardinal(bearing) + " — المسافة إلى الكعبة نحو " +
-        km(distance) + " كم.";
-      const rotation = deviceHeading === null ? bearing : bearing - deviceHeading;
-      needle.style.transform = "rotate(" + rotation.toFixed(1) + "deg)";
-      needle.style.transformOrigin = "110px 110px";
-      if (deviceHeading !== null) {
-        status.textContent = "اتجاه الجهاز الآن: " + arabicDigits(Math.round(deviceHeading)) +
-          "° — لفّ الهاتف حتى يشير السهم إلى الأعلى.";
+      let note = "من " + cardinal(bearing) + " — المسافة إلى الكعبة نحو " + km(distance) + " كم.";
+      if (locationAccuracy !== null) {
+        note += locationAccuracy > 2000
+          ? " الموقع تقريبي (± " + km(locationAccuracy / 1000) + " كم)، فاحتمل انحرافًا في الزاوية."
+          : " دقة الموقع ± " + arabicDigits(Math.round(locationAccuracy)) + " م.";
       }
+      bearingNote.textContent = note;
+
+      markAngle = turnTo(markAngle, bearing);
+      setTransform(mark, markAngle);
+
+      const heading = trueHeading();
+      if (heading === null) {
+        roseAngle = turnTo(roseAngle, 0);
+        setTransform(rose, roseAngle);
+        return;
+      }
+      roseAngle = turnTo(roseAngle, -heading);
+      setTransform(rose, roseAngle);
+
+      const diff = ((bearing - heading) % 360 + 540) % 360 - 180;
+      let line = "اتجاه الجهاز الآن " + arabicDigits(Math.round(heading)) + "° من الشمال الحقيقي";
+      if (Math.abs(diff) < 4) {
+        line += " — أنت تواجه القبلة.";
+      } else {
+        line += " — لفّ الهاتف " + (diff > 0 ? "يمينًا" : "يسارًا") + " " +
+          arabicDigits(Math.round(Math.abs(diff))) + "° حتى تصل العلامة إلى المؤشر.";
+      }
+      if (weakAccuracy) line += " المعايرة ضعيفة: حرّك الهاتف على شكل ∞.";
+      status.textContent = line;
     }
 
-    function locate() {
+    function onOrientation(event) {
+      let value = null;
+      if (typeof event.webkitCompassHeading === "number" &&
+        !Number.isNaN(event.webkitCompassHeading)) {
+        value = event.webkitCompassHeading;
+        weakAccuracy = typeof event.webkitCompassAccuracy === "number" &&
+          event.webkitCompassAccuracy > 25;
+      } else if (event.type === "deviceorientationabsolute" || event.absolute === true) {
+        if (typeof event.alpha === "number" && !Number.isNaN(event.alpha)) {
+          value = (360 - event.alpha) % 360;
+        }
+      }
+      if (value === null) return;
+      magneticHeading = value;
+      gotReading = true;
+      queuePaint();
+    }
+
+    function listen() {
+      if (listening) return;
+      listening = true;
+      window.addEventListener("deviceorientationabsolute", onOrientation, true);
+      window.addEventListener("deviceorientation", onOrientation, true);
+      window.addEventListener("orientationchange", queuePaint);
+      setTimeout(() => {
+        if (gotReading) return;
+        const fallback = position
+          ? "استخدم الزاوية " + arabicDigits(qiblaBearing(position.lat, position.lng).toFixed(0)) +
+            "° من الشمال الحقيقي مع بوصلة عادية."
+          : "استخدم بوصلة عادية مع الزاوية الرقمية.";
+        status.textContent = "لا توجد قراءة من بوصلة الجهاز. " + fallback;
+        roseAngle = turnTo(roseAngle, 0);
+        setTransform(rose, roseAngle);
+      }, 2500);
+    }
+
+    function requestLocation() {
       if (!navigator.geolocation) {
-        status.textContent = "المتصفح لا يدعم تحديد الموقع.";
+        status.textContent = "المتصفح لا يدعم تحديد الموقع، والزاوية تحتاج موقعك.";
         return;
       }
       status.textContent = "جارٍ تحديد موقعك…";
       navigator.geolocation.getCurrentPosition(
         pos => {
           position = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-          status.textContent = "تم تحديد موقعك.";
-          compassBtn.hidden = false;
+          locationAccuracy = typeof pos.coords.accuracy === "number" ? pos.coords.accuracy : null;
+          declination = window.GeoMag
+            ? window.GeoMag.declination(position.lat, position.lng, Date.now())
+            : 0;
+          status.textContent = gotReading
+            ? "البوصلة تعمل."
+            : "تم تحديد موقعك، وجارٍ قراءة البوصلة…";
           paint();
         },
         () => {
           status.textContent = "تعذر الوصول إلى موقعك. فعّل صلاحية الموقع في المتصفح ثم أعد المحاولة.";
+          startBtn.disabled = false;
         },
-        { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
       );
     }
 
-    function onOrientation(event) {
-      let value = null;
-      if (typeof event.webkitCompassHeading === "number") {
-        value = event.webkitCompassHeading;
-      } else if (typeof event.alpha === "number") {
-        value = (360 - event.alpha) % 360;
-      }
-      if (value === null || Number.isNaN(value)) return;
-      deviceHeading = value;
-      paint();
-    }
-
-    async function enableCompass() {
-      const DOE = window.DeviceOrientationEvent;
-      if (!DOE) {
-        status.textContent = "جهازك لا يدعم البوصلة. استخدم الزاوية الرقمية مع بوصلة عادية.";
+    /* iOS يطلب إذن البوصلة داخل لمسة المستخدم، فيُطلب أولًا ثم الموقع. */
+    async function start() {
+      if (started) {
+        requestLocation();
         return;
       }
-      try {
-        if (typeof DOE.requestPermission === "function") {
-          const answer = await DOE.requestPermission();
-          if (answer !== "granted") {
-            status.textContent = "لم يُسمح باستخدام البوصلة. يمكنك الاعتماد على الزاوية الرقمية.";
-            return;
+      started = true;
+      startBtn.disabled = true;
+      status.textContent = "جارٍ تشغيل البوصلة…";
+      const DOE = window.DeviceOrientationEvent;
+      let granted = false;
+      if (DOE) {
+        try {
+          if (typeof DOE.requestPermission === "function") {
+            const answer = await Promise.race([
+              DOE.requestPermission(),
+              new Promise(resolve => setTimeout(() => resolve("timeout"), 4000))
+            ]);
+            granted = answer === "granted" || answer === "timeout";
+          } else {
+            granted = true;
           }
+        } catch {
+          granted = true;
         }
-        window.addEventListener("deviceorientationabsolute", onOrientation, true);
-        window.addEventListener("deviceorientation", onOrientation, true);
-        status.textContent = position
-          ? "البوصلة تعمل. لفّ الهاتف حتى يشير السهم إلى الأعلى."
-          : "البوصلة تعمل، لكن الزاوية تحتاج موقعك: اضغط «استخدم موقعي».";
-      } catch {
-        status.textContent = "تعذر تشغيل البوصلة على هذا الجهاز.";
       }
+      if (granted) {
+        listen();
+        startBtn.textContent = "تحديث الموقع";
+        startBtn.disabled = false;
+      } else {
+        status.textContent = "لم يُسمح باستخدام البوصلة. استخدم الزاوية الرقمية مع بوصلة عادية.";
+      }
+      requestLocation();
     }
 
     if (!("DeviceOrientationEvent" in window)) {
-      compassBtn.hidden = true;
-      status.textContent = "جهازك لا يوفّر بوصلة، والزاوية الرقمية أعلاه هي البديل.";
+      status.textContent = "هذا الجهاز لا يوفّر بوصلة، والزاوية الرقمية أعلاه هي البديل.";
+      startBtn.textContent = "حدد موقعي";
     } else {
-      compassBtn.hidden = false;
+      status.textContent = "اضغط الزر لتشغيل البوصلة وتحديد موقعك.";
+    }
+
+    if (reduceMotion) {
+      rose.style.transition = "none";
+      mark.style.transition = "none";
     }
   }
-
   /* ===================== التفسير ===================== */
 
   let dbPromise = null;
