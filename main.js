@@ -1012,10 +1012,53 @@ function updateDate() {
   let currentCategory = "";
   let searchQuery = "";
   
-  function navigate(page, category = "") {
+  /* المسار في العنوان نفسه، فيبقى على نفس الشاشة بعد التحديث وإعادة الفتح */
+  function routeHash(page, category) {
+    return "#/" + page + (category ? "/" + encodeURIComponent(category) : "");
+  }
+
+  function knownRoute(page) {
+    const ids = [].concat(
+      PAGES.map(item => item[0]),
+      EXTRA_PAGES.map(item => item[0]),
+      PRAYER_PAGES.map(item => item[0]),
+      CATEGORIES.map(item => item[0]),
+      ["home", "category", "surah"]
+    );
+    return ids.indexOf(page) !== -1;
+  }
+
+  /* يقرأ الشاشة من العنوان. يرجع false لو العنوان لا يحمل مسارًا معروفًا */
+  function applyUrlRoute() {
+    let raw = "";
+    try {
+      raw = decodeURIComponent(String(location.hash || "").replace(/^#\/?/, ""));
+    } catch {
+      raw = "";
+    }
+    if (!raw) return false;
+    const parts = raw.split("/");
+    const page = parts[0];
+    if (!knownRoute(page)) return false;
+    const category = parts[1] || "";
+    navigate(page, category, true);
+    return true;
+  }
+
+  function navigate(page, category = "", fromUrl = false) {
     currentPage = page;
     currentCategory = category;
     searchQuery = "";
+    if (!fromUrl) {
+      const hash = routeHash(page, category);
+      if (location.hash !== hash) {
+        try {
+          history.pushState({ page, category }, "", hash);
+        } catch {
+          location.hash = hash;
+        }
+      }
+    }
     closeDrawer();
     render();
     $("view").focus({ preventScroll: true });
@@ -2637,8 +2680,18 @@ function renderAsma() {
 }
 
 /* ===================== التشغيل ===================== */
-  
+
+  window.addEventListener("popstate", applyUrlRoute);
+  window.addEventListener("hashchange", applyUrlRoute);
+
   render();
+
+  /* الصفحات المسجّلة من v4.js تُحمّل بعد هذا الملف، فنطبّق المسار بعد اكتمال التحميل */
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => { applyUrlRoute(); });
+  } else {
+    applyUrlRoute();
+  }
   
   if (loadWarning) {
     toast(loadWarning);
