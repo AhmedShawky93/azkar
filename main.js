@@ -1452,6 +1452,18 @@ function updateDate() {
   
   function renderHome() {
     const view = $("view");
+
+    /* قسم القرآن أول ما يفتح الرئيسية، بعرض كارتين */
+    const quranBlock = element("div", "categories home-quran");
+    const quranCard = button("", () => navigate("quran"), "category quran-wide");
+    const quranCopy = element("div", "quran-copy");
+    quranCopy.append(
+      element("strong", "", "القرآن الكريم"),
+      element("small", "", "١١٤ سورة · اقرأ، واستمع، وافهم")
+    );
+    quranCard.append(element("span", "quran-ico", "📖"), quranCopy);
+    quranBlock.append(quranCard);
+    view.append(quranBlock);
   
     const hero = element("section", "hero");
     hero.append(
@@ -1463,7 +1475,6 @@ function updateDate() {
   
     const quick = element("div", "row");
     quick.append(
-      button("📖 القرآن الكريم", () => navigate("quran")),
       button("☀ أذكار الصباح", () => navigate("category", "morning")),
       button("☾ أذكار المساء", () => navigate("category", "evening")),
       button("◉ افتح السبحة", () => navigate("tasbih"))
