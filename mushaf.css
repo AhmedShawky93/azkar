@@ -1,0 +1,137 @@
+/* طمأنينة — شكل صفحة المصحف
+   نفس المعالجة التي في تطبيق القرآن: ورق كريمي، حبر دافئ، خط عثماني،
+   خط رقيق تحت كل سطر، اسم السورة بين خطين، ورقم الآية في ميدالية.
+   الملف يحمّل بعد main.css وv4.css فتفوز قواعده. */
+
+@font-face {
+  font-family: "Amiri Quran";
+  src: url("fonts/AmiriQuran-Regular.ttf") format("truetype");
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.surah {
+  --mushaf-paper: #fbf7ea;
+  --mushaf-paper-edge: #f3ecd8;
+  --mushaf-ink: #2b2419;
+  --mushaf-gold: #8b6a2a;
+  --mushaf-rule: rgba(43, 36, 25, 0.13);
+  --mushaf-step: calc(var(--reading-size) * 2.2);
+
+  background: var(--mushaf-paper);
+  color: var(--mushaf-ink);
+  border: 0;
+  border-radius: 14px;
+  padding: 16px 16px 12px;
+  box-shadow:
+    inset 0 0 0 1px rgba(139, 106, 42, 0.45),
+    inset 0 0 0 4px var(--mushaf-paper),
+    inset 0 0 0 5px rgba(139, 106, 42, 0.28),
+    0 8px 24px rgba(28, 22, 12, 0.12);
+}
+
+[data-theme="dark"] .surah {
+  --mushaf-paper: #16130e;
+  --mushaf-paper-edge: #100e0a;
+  --mushaf-ink: #f0e7d2;
+  --mushaf-gold: #d9b564;
+  --mushaf-rule: rgba(240, 231, 210, 0.14);
+}
+
+/* اسم السورة: عنوان بين خطين رفيعين، وفي وسط كل خط معيّن صغير */
+.surah-head h2 {
+  position: relative;
+  margin: 2px 0 6px;
+  padding: 6px 0 8px;
+  text-align: center;
+  font-family: "Amiri Quran", var(--read-font);
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--mushaf-ink);
+  border-block: 1px solid rgba(139, 106, 42, 0.6);
+}
+
+.surah-head h2::before,
+.surah-head h2::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: var(--mushaf-gold);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.surah-head h2::before { top: -3px }
+.surah-head h2::after { bottom: -3px }
+
+.surah-head p {
+  text-align: center;
+  color: color-mix(in srgb, var(--mushaf-ink) 62%, transparent);
+  font-size: 11.5px;
+}
+
+.surah-nav button {
+  background: color-mix(in srgb, var(--mushaf-gold) 12%, var(--mushaf-paper));
+  color: var(--mushaf-ink);
+  border: 1px solid rgba(139, 106, 42, 0.28);
+}
+
+/* البسملة: في وسط الصفحة بخط المصحف */
+.surah .basmala {
+  font-family: "Amiri Quran", var(--read-font);
+  font-size: calc(var(--reading-size) * 1.08);
+  color: var(--mushaf-ink);
+  margin: 12px 0 14px;
+}
+
+/* الصفحة المسطّرة: خط رقيق تحت كل سطر، والخطوط متصلة لأن كل آية بلا هوامش */
+.surah .ayahs {
+  --rule: var(--mushaf-rule);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--mushaf-step) - 1px),
+    var(--rule) calc(var(--mushaf-step) - 1px),
+    var(--rule) var(--mushaf-step)
+  );
+}
+
+.surah .ayah {
+  margin: 0;
+  padding: 0 4px;
+  border-radius: 0;
+  line-height: var(--mushaf-step);
+  font-family: "Amiri Quran", var(--read-font);
+  font-size: var(--reading-size);
+  color: var(--mushaf-ink);
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.surah .ayah.marked {
+  background: color-mix(in srgb, var(--mushaf-gold) 16%, transparent);
+}
+
+/* رقم الآية في ميدالية: حلقتان رفيعتان حول الرقم */
+.surah .ayah-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.85em;
+  height: 1.85em;
+  padding: 0;
+  margin-inline-start: 0.28em;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--mushaf-gold);
+  box-shadow: inset 0 0 0 2px var(--mushaf-paper), inset 0 0 0 3px rgba(139, 106, 42, 0.45);
+  color: var(--mushaf-ink);
+  font-family: "Amiri Quran", var(--read-font);
+  font-size: 0.6em;
+  font-weight: 400;
+  line-height: 1;
+  vertical-align: -0.32em;
+}
