@@ -8,10 +8,12 @@
   backdrop-filter: blur(2px);
   z-index: 60;
   opacity: 0;
+  /* الحاجز يظل في الصفحة بعد الإغلاق، فبدون هذا يمنع كل لمسة على الصفحة */
+  pointer-events: none;
   transition: opacity 0.18s ease;
 }
 
-.vs-backdrop.open { opacity: 1 }
+.vs-backdrop.open { opacity: 1; pointer-events: auto }
 
 .vs-sheet {
   position: fixed;
@@ -168,6 +170,8 @@
   opacity: 0;
   transition: opacity 0.2s ease;
 }
+
+.vs-toast { pointer-events: none }
 
 .vs-toast.show { opacity: 1 }
 

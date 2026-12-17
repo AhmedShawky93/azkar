@@ -316,10 +316,11 @@
     parts.listenBtn.classList.remove("on");
 
     document.body.classList.add("vs-open");
-    requestAnimationFrame(() => {
-      backdrop.classList.add("open");
-      sheet.classList.add("open");
-    });
+    /* الإظهار فورًا بعد إجبار المتصفح على حساب الحالة الأولى، حتى تلعب الحركة
+       ولا يبقى الكارت مخفيًا لو لم يأتِ إطار الرسم التالي (تبويب في الخلفية مثلًا) */
+    void sheet.offsetWidth;
+    backdrop.classList.add("open");
+    sheet.classList.add("open");
   }
 
   function close() {
