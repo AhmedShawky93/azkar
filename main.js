@@ -3,28 +3,28 @@
 /* ===================== المحتوى ===================== */
 
 const CATEGORIES = [
-  ["morning", "أذكار الصباح", "☀"],
-  ["evening", "أذكار المساء", "☾"],
-  ["sleep", "أذكار النوم", "✧"],
-  ["wake", "الاستيقاظ", "🌅"],
-  ["prayer", "بعد الصلاة", "🕌"],
-  ["wudu", "الوضوء", "💧"],
-  ["mosque", "المسجد والأذان", "◈"],
-  ["home", "المنزل", "⌂"],
-  ["food", "الطعام والشراب", "☕"],
-  ["travel", "السفر والركوب", "◇"],
-  ["distress", "الهم والكرب", "♡"],
-  ["illness", "المرض والعيادة", "✚"],
-  ["funeral", "أدعية الميت والتعزية", "🕊"],
-  ["hajj", "الحج والعمرة", "🕋"],
-  ["family", "الأهل والذرية", "🏡"],
+  ["morning", "أذكار الصباح", "sun"],
+  ["evening", "أذكار المساء", "moon"],
+  ["sleep", "أذكار النوم", "moonstar"],
+  ["wake", "الاستيقاظ", "sunrise"],
+  ["prayer", "بعد الصلاة", "mosque"],
+  ["wudu", "الوضوء", "drop"],
+  ["mosque", "المسجد والأذان", "bell"],
+  ["home", "المنزل", "house"],
+  ["food", "الطعام والشراب", "cup"],
+  ["travel", "السفر والركوب", "route"],
+  ["distress", "الهم والكرب", "heart"],
+  ["illness", "المرض والعيادة", "medical"],
+  ["funeral", "أدعية الميت والتعزية", "dove"],
+  ["hajj", "الحج والعمرة", "kaaba"],
+  ["family", "الأهل والذرية", "family"],
 
-  ["weather", "المطر والرياح", "☁"],
-  ["daily", "أذكار جامعة", "✦"],
-  ["quranDua", "أدعية قرآنية", "📖"],
-  ["ruqyah", "آيات الرقية", "❖"],
-  ["rizq", "آيات الرزق", "🌿"],
-  ["personal", "إضافاتي", "＋"]
+  ["weather", "المطر والرياح", "cloud"],
+  ["daily", "أذكار جامعة", "sparkles"],
+  ["quranDua", "أدعية قرآنية", "bookopen"],
+  ["ruqyah", "آيات الرقية", "shield"],
+  ["rizq", "آيات الرزق", "leaf"],
+  ["personal", "إضافاتي", "plus"]
 ];
 
 const DB = [];
@@ -949,7 +949,7 @@ function checkDay() {
 }
 
 function catInfo(id) {
-  return CATEGORIES.find(cat => cat[0] === id) || [id, id, "✦"];
+  return CATEGORIES.find(cat => cat[0] === id) || [id, id, "sparkles"];
 }
 
 function completed(item) {
@@ -959,14 +959,14 @@ function completed(item) {
 function applyAppearance() {
   document.documentElement.dataset.theme = state.dark ? "dark" : "light";
   document.documentElement.style.setProperty("--reading-size", `${state.font}px`);
-  $("themeButton").textContent = state.dark ? "☀" : "☾";
+  $("themeButton").replaceChildren(Icons.svg(state.dark ? "sun" : "moon", 18));
   $("themeButton").setAttribute(
     "aria-label", state.dark ? "تفعيل الوضع النهاري" : "تفعيل الوضع الليلي"
   );
   $("fontDown").disabled = state.font <= 20;
   $("fontUp").disabled = state.font >= 46;
   document.querySelector('meta[name="theme-color"]').content =
-    state.dark ? "#101a16" : "#115e4a";
+    state.dark ? "#0d100e" : "#0e6b53";
 }
 //shawky 2
 function updateDate() {
@@ -999,13 +999,13 @@ function updateDate() {
   /* ===================== التنقل ===================== */
   
   const PAGES = [
-    ["home", "الرئيسية", "⌂"],
-    ["library", "كل الأذكار", "📚"],
-    ["routine", "وردي اليومي", "✓"],
-    ["favorites", "المفضلة", "★"],
-    ["tasbih", "السبحة", "◉"],
-    ["stats", "الإحصائيات", "▥"],
-    ["settings", "الإعدادات", "⚙"]
+    ["home", "الرئيسية", "house"],
+    ["library", "كل الأذكار", "books"],
+    ["routine", "وردي اليومي", "check"],
+    ["favorites", "المفضلة", "star"],
+    ["tasbih", "السبحة", "beads"],
+    ["stats", "الإحصائيات", "chart"],
+    ["settings", "الإعدادات", "gear"]
   ];
   
   let currentPage = "home";
@@ -1038,27 +1038,32 @@ function updateDate() {
 
   
     for (const [id, title, icon] of PAGES) {
-      const node = button(`${icon} ${title}`, () => navigate(id));
+      const node = button("", () => navigate(id));
+      node.append(Icons.svg(icon, 18), element("span", "", title));
       node.setAttribute("aria-pressed", String(currentPage === id));
       $("mainNav").append(node);
     }
 
     for (const [id, title, icon] of EXTRA_PAGES) {
-      const node = button(`${icon} ${title}`, () => navigate(id));
+      const node = button("", () => navigate(id));
+      node.append(Icons.svg(icon, 18), element("span", "", title));
       node.setAttribute("aria-pressed", String(currentPage === id));
       if ($("extraNav")) $("extraNav").append(node);
     }
 
     for (const [id, title, icon] of PRAYER_PAGES) {
-      const node = button(`${icon} ${title}`, () => navigate(id));
+      const node = button("", () => navigate(id));
+      node.append(Icons.svg(icon, 18), element("span", "", title));
       node.setAttribute("aria-pressed", String(currentPage === id));
       if ($("prayerNav")) $("prayerNav").append(node);
     }
 
     for (const [id, title, icon] of CATEGORIES) {
       const node = button("", () => navigate("category", id));
+      const label = element("span", "nav-label");
+      label.append(Icons.svg(icon, 17), element("span", "", title));
       node.append(
-        element("span", "", `${icon} ${title}`),
+        label,
         element("small", "", number(
           allItems().filter(item => item.cat === id).length
         ))
@@ -1140,7 +1145,8 @@ function updateDate() {
     pills.append(element("span", "pill",
       item.personal ? "محتوى شخصي" : catInfo(item.cat)[1]));
 
-    const donePill = element("span", "pill done", "تم ✓");
+    const donePill = element("span", "pill done", "");
+    donePill.append(Icons.svg("check", 13), element("span", "", "تم"));
     donePill.hidden = true;
     pills.append(donePill);
     titleWrap.append(pills);
@@ -1215,7 +1221,7 @@ function updateDate() {
       }
     }, "primary counter");
   
-    const resetButton = button("↺", () => {
+    const resetButton = button("", () => {
       if (checkDay()) {
         render();
         return;
@@ -1227,6 +1233,7 @@ function updateDate() {
       refresh();
     });
     resetButton.setAttribute("aria-label", `تصفير عداد ${item.title}`);
+    resetButton.append(Icons.svg("reset", 18));
   
     const progress = element("progress");
     progress.max = item.target;
@@ -1249,11 +1256,11 @@ function updateDate() {
   
     extras.append(
       routineButton,
-      button("نسخ النص", () => copyItem(item))
+      iconButton("copy", "نسخ النص", () => copyItem(item))
     );
   
     if (item.personal) {
-      extras.append(button("حذف", () => {
+      extras.append(iconButton("trash", "حذف", () => {
         if (!confirm(`حذف الإضافة الشخصية «${item.title}»؟`)) return;
   
         state.custom = state.custom.filter(entry => entry.id !== item.id);
@@ -1276,18 +1283,22 @@ function updateDate() {
   
       card.classList.toggle("completed", done);
       donePill.hidden = !done;
-      favorite.textContent = isFavorite ? "★" : "☆";
+      favorite.replaceChildren(Icons.svg("star", 18));
+      favorite.classList.toggle("on", isFavorite);
       favorite.setAttribute("aria-pressed", String(isFavorite));
       favorite.setAttribute("aria-label",
         `${isFavorite ? "إزالة من" : "إضافة إلى"} المفضلة: ${item.title}`);
   
-      routineButton.textContent = inRoutine ? "✓ في وردي" : "＋ أضف لوردي";
+      routineButton.replaceChildren(
+        Icons.svg(inRoutine ? "check" : "plus", 16),
+        element("span", "", inRoutine ? "في وردي" : "أضف لوردي")
+      );
       routineButton.setAttribute("aria-pressed", String(inRoutine));
   
       countButton.replaceChildren(
         element("span", "count-num", number(value)),
         element("span", "count-meta",
-          done ? `تم ✓ من ${number(item.target)}` : `من ${number(item.target)}`)
+          done ? `تم من ${number(item.target)}` : `من ${number(item.target)}`)
       );
   
       countButton.setAttribute("aria-label",
@@ -1441,6 +1452,12 @@ function updateDate() {
   
   /* ===================== الصفحة الرئيسية ===================== */
   
+  function iconButton(icon, label, action, className = "") {
+    const node = button("", action, className);
+    node.append(Icons.svg(icon, 18), element("span", "", label));
+    return node;
+  }
+
   function statBox(value, title) {
     const box = element("div", "box stat");
     box.append(
@@ -1461,7 +1478,9 @@ function updateDate() {
       element("strong", "", "القرآن الكريم"),
       element("small", "", "١١٤ سورة · اقرأ، واستمع، وافهم")
     );
-    quranCard.append(element("span", "quran-ico", "📖"), quranCopy);
+    const quranIco = element("span", "quran-ico");
+    quranIco.append(Icons.svg("book", 26));
+    quranCard.append(quranIco, quranCopy);
     quranBlock.append(quranCard);
     view.append(quranBlock);
   
@@ -1475,22 +1494,22 @@ function updateDate() {
   
     const quick = element("div", "row");
     quick.append(
-      button("☀ أذكار الصباح", () => navigate("category", "morning")),
-      button("☾ أذكار المساء", () => navigate("category", "evening")),
-      button("◉ افتح السبحة", () => navigate("tasbih"))
+      iconButton("sun", "أذكار الصباح", () => navigate("category", "morning")),
+      iconButton("moon", "أذكار المساء", () => navigate("category", "evening")),
+      iconButton("beads", "افتح السبحة", () => navigate("tasbih"))
     );
     hero.append(quick);
     view.append(hero);
 
     const shortcuts = element("div", "categories shortcuts");
     for (const [label, icon, page] of [
-      ["المفضلة", "★", "favorites"],
-      ["الإحصائيات", "▥", "stats"],
-      ["الإعدادات", "⚙", "settings"]
+      ["المفضلة", "star", "favorites"],
+      ["الإحصائيات", "chart", "stats"],
+      ["الإعدادات", "gear", "settings"]
     ]) {
       const node = button("", () => navigate(page), "category");
       node.append(
-        element("span", "", icon),
+        Icons.svg(icon, 21),
         element("strong", "", label)
       );
       shortcuts.append(node);
@@ -1514,7 +1533,7 @@ function updateDate() {
   
     routineRow.append(
       element("h2", "", "وردك اليومي"),
-      button("افتح وردي ←", () => navigate("routine"), "primary")
+      iconButton("go", "افتح وردي", () => navigate("routine"), "primary ghost-accent")
     );
   
     routineBox.append(routineRow, element("p", "muted",
@@ -2066,14 +2085,14 @@ function updateDate() {
   /* ===================== v3: السايد بار (درج الموبايل) ===================== */
 
 const EXTRA_PAGES = [
-  ["quran", "القرآن الكريم", "📖"],
-  ["asma", "أسماء الله الحسنى", "✨"]
+  ["quran", "القرآن الكريم", "book"],
+  ["asma", "أسماء الله الحسنى", "sparkles"]
 ];
 
 /* v4: صفحات الصلاة (الأذان والقبلة) */
 const PRAYER_PAGES = [
-  ["adhan", "الأذان والتنبيهات", "🔔"],
-  ["qibla", "اتجاه القبلة", "🧭"]
+  ["adhan", "الأذان والتنبيهات", "bell"],
+  ["qibla", "اتجاه القبلة", "compass"]
 ];
 
 const sidebarEl = $("sidebar");

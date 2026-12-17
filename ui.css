@@ -1,0 +1,600 @@
+/* =========================================================
+   طمأنينة — طبقة التصميم الموحّدة (تُحمّل آخرًا فتحكم الشكل)
+   لون مميّز واحد، أسطح محايدة، أيقونات خطية، ومقاس مسافات وحواف واحد.
+   ========================================================= */
+
+:root {
+  --bg: #f4f4ef;
+  --surface: #ffffff;
+  --surface2: #f0f0e9;
+  --text: #191d1a;
+  --muted: #6c746e;
+  --accent: #0e6b53;
+  --accent-ink: #ffffff;
+  --accent2: #e7f1ec;
+  --line: #e3e3da;
+  --gold: #a9843a;
+  --danger: #b4453a;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --radius: 14px;
+
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --s-1: 6px;
+  --s-2: 10px;
+  --s-3: 14px;
+  --s-4: 20px;
+  --s-5: 28px;
+  --tap: 42px;
+}
+
+[data-theme="dark"] {
+  --bg: #0d100e;
+  --surface: #161a18;
+  --surface2: #1e2320;
+  --text: #e9ece6;
+  --muted: #94a09a;
+  --accent: #5cbfa2;
+  --accent-ink: #06130f;
+  --accent2: #173029;
+  --line: #262d29;
+  --gold: #d3b077;
+  --danger: #e5897d;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* ===================== أساسيات ===================== */
+
+body {
+  font-size: 15px;
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+}
+button svg { flex: none }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+a { color: var(--accent) }
+
+h1 { font-size: clamp(20px, 5.2vw, 27px); font-weight: 700 }
+h2 { font-size: 17px; font-weight: 700 }
+h3 { font-size: 15px; font-weight: 700 }
+
+.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid transparent;
+  font-weight: 700;
+}
+.primary:hover { background: var(--accent); opacity: .92 }
+
+.box,
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: none;
+  padding: 16px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent2);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.8;
+}
+.pill.done { background: var(--accent); color: var(--accent-ink) }
+
+.muted, small { color: var(--muted) }
+
+/* ===================== الشريط العلوي ===================== */
+
+.topbar {
+  gap: 8px;
+  margin: 0 -12px var(--s-3);
+  padding: 8px 12px calc(8px + env(safe-area-inset-top));
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-title { text-align: center }
+.topbar strong { font-size: 15.5px; font-weight: 700 }
+.topbar p { font-size: 10.5px }
+
+.menu-btn,
+.round-btn,
+#backButton,
+.topbar-actions button {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+}
+.menu-btn:hover,
+.round-btn:hover,
+#backButton:hover,
+.topbar-actions button:hover { background: var(--surface2) }
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.topbar-actions .seg {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.topbar-actions .seg button {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.topbar-actions .seg button + button { border-inline-start: 1px solid var(--line) }
+.topbar-actions .seg button:hover { background: var(--surface2); color: var(--text) }
+
+/* ===================== الدرج الجانبي ===================== */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text);
+}
+.logo svg { color: var(--accent) }
+
+.nav-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--muted);
+  margin: 16px 0 6px;
+  padding: 0 4px;
+}
+
+.nav-list { display: grid; gap: 2px }
+
+.nav-list button {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: start;
+}
+.nav-list button svg { color: var(--muted); opacity: .9 }
+.nav-list button:hover { background: var(--surface2); color: var(--text) }
+.nav-list button[aria-pressed="true"] {
+  background: var(--accent2);
+  color: var(--accent);
+}
+.nav-list button[aria-pressed="true"] svg { color: var(--accent); opacity: 1 }
+
+.nav-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.nav-list button small {
+  font-size: 10.5px;
+  color: var(--muted);
+  opacity: .8;
+}
+
+/* ===================== الرئيسية ===================== */
+
+.hero {
+  padding: 22px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+  margin-bottom: var(--s-2);
+}
+.hero h1 {
+  margin: 10px 0 2px;
+  font-family: var(--read-font);
+  font-size: clamp(20px, 5.2vw, 27px);
+  line-height: 1.9;
+  color: var(--text);
+}
+.hero p { color: var(--muted); font-size: 12px; margin-bottom: 4px }
+.hero .pill { background: var(--accent2); color: var(--accent) }
+.hero .row { gap: 6px; margin-top: 14px; justify-content: center }
+.hero button {
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+}
+.hero button:hover { background: var(--surface2) }
+.hero button svg { color: var(--accent) }
+
+.categories {
+  gap: var(--s-2);
+  margin-bottom: var(--s-2);
+}
+
+.categories .category {
+  gap: 4px;
+  min-height: 86px;
+  padding: 12px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+}
+.categories .category:nth-child(n) { background: var(--surface) }
+.categories .category svg { color: var(--muted) }
+.categories .category strong { font-size: 13px; font-weight: 700 }
+.categories .category small { font-size: 10.5px; color: var(--muted) }
+.categories .category:hover { background: var(--surface2) }
+
+/* قسم القرآن: اللون المميز الوحيد في الرئيسية */
+.categories .category.quran-wide,
+.categories .category.quran-wide:nth-child(n) {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--accent-ink);
+  min-height: 92px;
+}
+.categories .category.quran-wide svg { color: var(--accent-ink); opacity: .95 }
+.categories .category.quran-wide .quran-copy small { color: var(--accent-ink); opacity: .78 }
+.categories .category.quran-wide:hover { filter: brightness(1.04) }
+
+.stats { gap: var(--s-2); margin-bottom: var(--s-2) }
+.stat { padding: 14px }
+.stat strong {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+.stat span { font-size: 11px; color: var(--muted) }
+
+.section-head { margin: var(--s-4) 0 var(--s-2) }
+.section-head h2 { font-size: 16px }
+.section-head p { font-size: 12px }
+
+/* ===================== البطاقات ===================== */
+
+.grid { gap: var(--s-2) }
+.card { padding: 16px }
+.card-head h3 { margin: 6px 0 0; font-size: 15.5px }
+
+.favorite {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+}
+.favorite[aria-pressed="true"],
+.favorite.on {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  background: var(--accent2);
+}
+
+.reading { margin: 12px 0 }
+
+.source { font-size: 11.5px; color: var(--muted) }
+.note {
+  font-size: 11.5px;
+  padding: 9px 11px;
+  border-radius: var(--r-sm);
+  background: var(--surface2);
+  color: var(--muted);
+}
+
+.actions { gap: 8px }
+.actions .counter {
+  min-height: 60px;
+  border-radius: var(--r-md);
+  background: var(--accent2);
+  color: var(--accent);
+}
+.actions .counter .count-num { font-size: 28px; font-weight: 700 }
+.actions > button:not(.counter) {
+  width: 46px;
+  min-width: 46px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--muted);
+}
+.card .actions:last-of-type button {
+  flex: 1 1 110px;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card .actions:last-of-type button[aria-pressed="true"] {
+  background: var(--accent2);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+  color: var(--accent);
+}
+.card .actions:last-of-type button svg { color: currentColor; opacity: .85 }
+
+progress {
+  height: 4px;
+  background: var(--surface2);
+}
+progress::-webkit-progress-value { background: var(--accent) }
+progress::-moz-progress-bar { background: var(--accent) }
+
+.toolbar { gap: var(--s-2); margin-bottom: var(--s-2) }
+input, select, textarea {
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  border-color: var(--line);
+}
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: .8 }
+
+/* ===================== بطاقة الآية ===================== */
+
+.vs-actions button {
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface2);
+  color: var(--text);
+}
+.vs-actions button[aria-pressed="true"],
+.vs-actions button.on {
+  background: var(--accent2);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  color: var(--accent);
+}
+.vs-audio { border-radius: var(--r-sm); background: var(--surface2); border-color: var(--line) }
+.vs-audio button { background: var(--accent); color: var(--accent-ink) }
+.vs-modal-close,
+.vs-retry {
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: var(--r-sm);
+  background: var(--accent2);
+  color: var(--accent);
+}
+.vs-sheet { border-radius: var(--r-lg) var(--r-lg) 0 0 }
+.vs-verse { border-radius: var(--r-sm) }
+.vs-toast { border-radius: var(--r-sm) }
+
+/* ===================== نافذة الإضافة ===================== */
+
+dialog {
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+dialog::backdrop { background: rgba(10, 14, 12, .45) }
+dialog button { border-radius: var(--r-sm) }
+
+/* ===================== أزرار عامة داخل الصفحات ===================== */
+
+#view > .row button,
+.row.actions button { border-radius: var(--r-sm) }
+
+.install-bar {
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.install-dismiss {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+}
+
+/* ===================== الشاشات الكبيرة ===================== */
+
+@media (min-width: 900px) {
+  .main { padding-inline: 24px }
+  .categories .category { min-height: 92px }
+}
+
+/* ===================== لمسات أخيرة ===================== */
+
+/* روابط المصادر: هادئة، لا تنافس النص */
+.source a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--muted) 40%, transparent);
+}
+.source a:hover { color: var(--accent) }
+
+/* داخل صفحة المصحف: كل شيء بلون الحبر، واللون المميّز للزر الأساسي فقط */
+.surah-nav button {
+  background: color-mix(in srgb, var(--mushaf-ink, #2b2419) 5%, var(--mushaf-paper, #fbf7ea));
+  border: 1px solid color-mix(in srgb, var(--mushaf-ink, #2b2419) 14%, transparent);
+  color: var(--mushaf-ink, #2b2419);
+}
+.surah-nav button:hover {
+  background: color-mix(in srgb, var(--mushaf-ink, #2b2419) 10%, var(--mushaf-paper, #fbf7ea));
+}
+.surah-nav button:disabled { opacity: .45 }
+
+.surah .v4-player {
+  background: color-mix(in srgb, var(--mushaf-ink, #2b2419) 4%, var(--mushaf-paper, #fbf7ea));
+  border-color: color-mix(in srgb, var(--mushaf-ink, #2b2419) 12%, transparent);
+}
+.surah .v4-player-controls .v4-play { background: var(--accent); color: var(--accent-ink); border-color: transparent }
+.surah .v4-player-controls button:not(.v4-play) {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--mushaf-ink, #2b2419) 18%, transparent);
+  color: var(--mushaf-ink, #2b2419);
+}
+
+/* الكعبة على البوصلة: علامة هادئة بدل مربّع أسود ثقيل */
+.v4-kaaba { fill: var(--text); opacity: .75 }
+
+/* ===================== ويدجت المواقيت ===================== */
+
+.pt-widget { gap: var(--s-3); max-width: none; }
+
+.pt-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-2);
+}
+
+.pt-form input,
+.pt-form select {
+  flex: none;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.pt-form select { grid-column: 1 / -1; }
+
+.pt-form .primary,
+.pt-form .pt-geo {
+  min-height: var(--tap);
+  padding: 0 14px;
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pt-form .pt-geo {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.pt-form .pt-geo:hover { background: var(--surface2); }
+
+.pt-status { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+.pt-card-outer {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: var(--s-3);
+}
+
+.pt-next-pill {
+  background: var(--accent2);
+  color: var(--accent);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.pt-grid { gap: var(--s-2); }
+
+.pt-card {
+  background: var(--surface2);
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+}
+
+.pt-card.pt-next {
+  background: var(--accent2);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.pt-label { color: var(--muted); }
+.pt-time { color: var(--text); font-weight: 600; }
+.pt-meta { color: var(--muted); }
+
+
+/* زر ثانوي بلون مميّز: حدّ ونص فقط، بلا تعبئة */
+.ghost-accent {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+}
+.ghost-accent:hover { background: var(--accent2); opacity: 1 }
+
+/* في الرئيسية: الكارت القرآني وحده يحمل التعبئة المميّزة */
+.pt-form .primary {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+}
+.pt-form .primary:hover { background: var(--accent2); opacity: 1 }
+
+/* السبحة: قرص واضح على الخلفية الغامقة */
+.dial {
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--line));
+  box-shadow: var(--shadow);
+}
+[data-theme="dark"] .dial { background: var(--surface2) }
+.dial strong { color: var(--accent) }

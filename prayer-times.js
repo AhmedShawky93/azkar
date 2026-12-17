@@ -140,7 +140,8 @@
       methodSelect.appendChild(opt);
     });
     var submitBtn = el('button', { class: 'primary', type: 'submit', text: 'عرض المواقيت' });
-    var geoBtn = el('button', { class: 'pt-geo', type: 'button', text: '📍 موقعي الحالي' });
+    var geoBtn = el('button', { class: 'pt-geo', type: 'button', text: 'موقعي الحالي' });
+    if (window.Icons) geoBtn.insertAdjacentHTML('afterbegin', Icons.html('pin', 16));
 
     form.appendChild(countryInput);
     form.appendChild(cityInput);

@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#115e4a" />
+    <meta name="theme-color" content="#0e6b53" />
     <title>طمأنينة | أذكار وقرآن وسبحة</title>
 
     <!-- تثبيت التطبيق على الشاشة الرئيسية -->
@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="v4.css" />
     <link rel="stylesheet" href="mushaf.css" />
     <link rel="stylesheet" href="verse-sheet.css" />
+    <link rel="stylesheet" href="ui.css" />
   </head>
 
   <body>
@@ -34,7 +35,7 @@
       <aside class="sidebar" id="sidebar" aria-label="القائمة الجانبية">
         <div class="sidebar-head">
           <div>
-            <div class="logo">✦ طمأنينة</div>
+            <div class="logo"><span class="ico-slot" data-icon="sparkles"></span> طمأنينة</div>
             <p class="muted">أذكارك معك، في كل وقت</p>
           </div>
           <button
@@ -43,7 +44,7 @@
             type="button"
             aria-label="إغلاق القائمة"
           >
-            ✕
+            <span class="ico-slot" data-icon="close"></span>
           </button>
         </div>
 
@@ -72,17 +73,23 @@
             aria-controls="sidebar"
             aria-expanded="false"
           >
-            ☰
+            <span class="ico-slot" data-icon="menu"></span>
           </button>
-          <button id="backButton" type="button" aria-label="رجوع" hidden>›</button>
+          <button id="backButton" type="button" aria-label="رجوع" hidden>
+            <span class="ico-slot" data-icon="back"></span>
+          </button>
           <div class="topbar-title">
             <strong id="pageTitle">الرئيسية</strong>
             <p id="dateLabel" class="muted"></p>
           </div>
           <div class="topbar-actions">
-            <button id="fontDown" aria-label="تصغير خط الأذكار">أ−</button>
-            <button id="fontUp" aria-label="تكبير خط الأذكار">أ+</button>
-            <button id="themeButton" aria-label="تغيير مظهر الموقع">☾</button>
+            <div class="seg" role="group" aria-label="حجم خط الأذكار">
+              <button id="fontDown" aria-label="تصغير خط الأذكار">أ−</button>
+              <button id="fontUp" aria-label="تكبير خط الأذكار">أ+</button>
+            </div>
+            <button id="themeButton" class="round-btn" aria-label="تغيير مظهر الموقع">
+              <span class="ico-slot" data-icon="moon"></span>
+            </button>
           </div>
         </header>
         <section id="prayerTimesSection">
@@ -106,7 +113,9 @@
       <form id="addForm">
         <div class="row between">
           <h2 id="addTitle">إضافة ذكر أو دعاء</h2>
-          <button type="button" id="closeDialog" aria-label="إغلاق">✕</button>
+          <button type="button" id="closeDialog" aria-label="إغلاق">
+            <span class="ico-slot" data-icon="close"></span>
+          </button>
         </div>
 
         <p class="muted">
@@ -159,9 +168,19 @@
     <div id="installBar" class="install-bar" hidden>
       <span id="installText" class="install-text"></span>
       <button type="button" id="installAction" class="primary" hidden>تثبيت</button>
-      <button type="button" id="installDismiss" class="install-dismiss" aria-label="إغلاق">✕</button>
+      <button type="button" id="installDismiss" class="install-dismiss" aria-label="إغلاق">
+        <span class="ico-slot" data-icon="close"></span>
+      </button>
     </div>
 
+    <script src="icons.js"></script>
+    <script>
+      /* كل عنصر فيه data-icon بيتحول لأيقونة خطية واحدة الشكل */
+      document.querySelectorAll("[data-icon]").forEach(function (slot) {
+        if (!window.Icons) return;
+        slot.replaceChildren(Icons.svg(slot.dataset.icon, slot.dataset.size || 20));
+      });
+    </script>
     <script src="main.js"></script>
     <script src="prayer-times.js"></script>
     <script>

@@ -12,8 +12,8 @@
     "standalone",
     "minimal-ui"
   ],
-  "background_color": "#f2f3f5",
-  "theme_color": "#115e4a",
+  "background_color": "#f4f4ef",
+  "theme_color": "#0e6b53",
   "categories": [
     "lifestyle",
     "education"
