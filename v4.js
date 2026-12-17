@@ -747,6 +747,9 @@
   }
 
   function decorateTafsir(article, surah) {
+    /* في الصفحة المتصلة يفتح التفسير من بطاقة الآية، فلا زر ولا لوحة
+       داخل النص (كانت اللوحة تُضاف آخر الصفحة فتنط الشاشة عند فتحها) */
+    if (article.querySelector(".ayahs.flow")) return;
     const verses = Array.from(article.querySelectorAll(".ayah"));
 
     verses.forEach(node => {
@@ -772,12 +775,7 @@
       });
 
       node.append(trigger);
-      /* في صفحة متصلة لا يُدرج الشرح وسط النص: يُضاف آخر الصفحة */
-      if (article.querySelector(".ayahs.flow")) {
-        article.append(panel);
-      } else {
-        node.after(panel);
-      }
+      node.after(panel);
     });
   }
 

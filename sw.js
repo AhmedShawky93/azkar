@@ -3,7 +3,7 @@
    عند كل تحديث يُرفع رقم VERSION، فتُحذف النسخة القديمة من التخزين
    ويصل الجديد إلى الجهاز عند إعادة التحميل. */
 
-const VERSION = "v4.1.0";
+const VERSION = "v4.2.0";
 const CACHE = "tamanina-" + VERSION;
 
 const ASSETS = [
@@ -16,6 +16,8 @@ const ASSETS = [
   "./v4.css",
   "./v4.js",
   "./mushaf.css",
+  "./verse-sheet.css",
+  "./verse-sheet.js",
   "./fonts/AmiriQuran-Regular.ttf",
   "./manifest.json",
   "./icon-192.png",

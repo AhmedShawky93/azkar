@@ -1,0 +1,172 @@
+/* طمأنينة — بطاقة الآية
+   تفتح عند لمس أي آية: التفسير، الاستماع، المشاركة كصورة، ووضع العلامة. */
+
+.vs-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 10, 6, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 60;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.vs-backdrop.open { opacity: 1 }
+
+.vs-sheet {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 61;
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 16px 16px calc(18px + env(safe-area-inset-bottom));
+  background: #fbf7ea;
+  color: #2b2419;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  box-shadow: 0 -10px 40px rgba(20, 16, 8, 0.28);
+  transform: translateY(102%);
+  transition: transform 0.22s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.vs-sheet.open { transform: translateY(0) }
+
+[data-theme="dark"] .vs-sheet {
+  background: #16130e;
+  color: #f0e7d2;
+}
+
+.vs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.vs-head h3 {
+  margin: 0;
+  font-family: "Amiri Quran", var(--read-font);
+  font-size: 18px;
+  font-weight: 400;
+  color: inherit;
+}
+
+.vs-close {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 22px;
+  line-height: 1;
+  padding: 4px 8px;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.vs-verse {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(139, 106, 42, 0.09);
+  border: 1px solid rgba(139, 106, 42, 0.3);
+  font-family: "Amiri Quran", var(--read-font);
+  font-size: 21px;
+  line-height: 2;
+  text-align: right;
+}
+
+.vs-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.vs-actions button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 4px;
+  border-radius: 12px;
+  border: 1px solid rgba(139, 106, 42, 0.35);
+  background: rgba(139, 106, 42, 0.08);
+  color: inherit;
+  font-family: var(--ui-font);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vs-actions button[aria-pressed="true"],
+.vs-actions button.on {
+  background: rgba(139, 106, 42, 0.24);
+  border-color: rgba(139, 106, 42, 0.75);
+}
+
+.vs-actions .vs-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  color: currentColor;
+  opacity: 0.85;
+}
+
+.vs-actions .vs-ico svg { display: block }
+
+.vs-body {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.vs-body p { margin: 0 0 8px }
+
+.vs-body .vs-muted {
+  color: rgba(43, 36, 25, 0.6);
+  font-size: 12px;
+}
+
+[data-theme="dark"] .vs-body .vs-muted { color: rgba(240, 231, 210, 0.6) }
+
+.vs-audio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(139, 106, 42, 0.09);
+  border: 1px solid rgba(139, 106, 42, 0.28);
+}
+
+.vs-audio button {
+  min-width: 44px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 0;
+  background: #2f8fca;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.vs-toast {
+  position: fixed;
+  inset-inline: 16px;
+  bottom: 24px;
+  z-index: 70;
+  margin-inline: auto;
+  max-width: 420px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #2b2419;
+  color: #fbf7ea;
+  font-family: var(--ui-font);
+  font-size: 13px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.vs-toast.show { opacity: 1 }

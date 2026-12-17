@@ -2260,6 +2260,7 @@ function ensureQuran() {
     const cached = await readQuranCache();
     if (cached) {
       quranData = cached;
+      window.quranData = cached;
       return cached;
     }
 
@@ -2269,6 +2270,7 @@ function ensureQuran() {
         if (!response.ok) continue;
         const data = normalizeQuran(await response.json());
         quranData = data;
+        window.quranData = data;
         writeQuranCache(data);
         return data;
       } catch {
@@ -2292,6 +2294,10 @@ let quranScrollBound = false;
 function quranBookmark() {
   return state.quran && state.quran.surah ? state.quran : null;
 }
+
+/* بطاقة الآية تقرأ النص والعلامة من هنا */
+window.quranText = () => quranData;
+window.quranMark = quranBookmark;
 
 function saveQuranMark(surah, ayah) {
   if (!surah || !ayah) return;
@@ -2476,8 +2482,12 @@ function renderSurahPage() {
     );
     verse.dataset.ayah = String(index + 1);
     verse.addEventListener("click", () => {
-      saveQuranMark(currentSurah, index + 1);
       highlightAyah(index + 1);
+      if (window.VerseSheet) {
+        window.VerseSheet.open(currentSurah, index + 1, text);
+      } else {
+        saveQuranMark(currentSurah, index + 1);
+      }
     });
     list.append(verse);
   });
