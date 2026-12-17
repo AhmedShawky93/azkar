@@ -244,6 +244,61 @@
 
   let current = null;
   let parts = null;
+  let tafsirModal = null;
+
+  /* نافذة التفسير: بطاقة فوق الصفحة، تُغلق بزر، والصفحة لا تتحرك تحتها */
+  function tafsirDialog() {
+    if (tafsirModal) return tafsirModal;
+
+    const overlay = el("div", "vs-modal");
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+
+    const card = el("div", "vs-modal-card");
+    const head = el("div", "vs-modal-head");
+    const title = el("h3", "vs-modal-title");
+    const closeBtn = el("button", "vs-modal-close", "إغلاق");
+    closeBtn.type = "button";
+    head.append(title, closeBtn);
+
+    const body = el("div", "vs-modal-body");
+    card.append(head, body);
+    overlay.append(card);
+    document.body.append(overlay);
+
+    const hide = () => {
+      overlay.classList.remove("open");
+      document.body.classList.remove("vs-modal-open");
+    };
+    closeBtn.addEventListener("click", hide);
+    overlay.addEventListener("click", event => {
+      if (event.target === overlay) hide();
+    });
+
+    tafsirModal = { overlay, title, body, hide };
+    return tafsirModal;
+  }
+
+  async function openTafsirDialog(surahId, ayah) {
+    const dialog = tafsirDialog();
+    dialog.title.textContent = "تفسير سورة " + surahName(surahId) + " — الآية " + arabicDigits(ayah);
+    dialog.body.replaceChildren(el("p", "vs-muted", "جارٍ تحميل التفسير…"));
+    document.body.classList.add("vs-modal-open");
+    dialog.overlay.classList.add("open");
+
+    try {
+      const text = await tafsirFor(surahId, ayah);
+      dialog.body.replaceChildren(
+        el("p", "vs-tafsir-text", text),
+        el("p", "vs-muted", "تفسير الميسر — من واجهة AlQuran Cloud.")
+      );
+    } catch (_) {
+      const retry = el("button", "vs-retry", "إعادة المحاولة");
+      retry.type = "button";
+      retry.addEventListener("click", () => openTafsirDialog(surahId, ayah));
+      dialog.body.replaceChildren(el("p", "vs-muted", "تعذر تحميل التفسير."), retry);
+    }
+  }
 
   function open(surahId, ayah, text) {
     if (!parts) parts = build();
@@ -269,6 +324,7 @@
 
   function close() {
     if (!sheet) return;
+    if (tafsirModal) tafsirModal.hide();
     stopAudio();
     sheet.classList.remove("open");
     backdrop.classList.remove("open");
@@ -329,22 +385,11 @@
     }
   }
 
-  async function showTafsir(body, button) {
+  function showTafsir(body, button) {
     if (!current) return;
     button.classList.add("on");
-    body.replaceChildren(el("p", "vs-muted", "جارٍ تحميل التفسير…"));
-    try {
-      const text = await tafsirFor(current.surahId, current.ayah);
-      body.replaceChildren(
-        el("p", "", text),
-        el("p", "vs-muted", "تفسير الميسر — من واجهة AlQuran Cloud.")
-      );
-    } catch (_) {
-      const retry = el("button", "", "إعادة المحاولة");
-      retry.type = "button";
-      retry.addEventListener("click", () => showTafsir(body, button));
-      body.replaceChildren(el("p", "vs-muted", "تعذر تحميل التفسير."), retry);
-    }
+    openTafsirDialog(current.surahId, current.ayah);
+    setTimeout(() => button.classList.remove("on"), 400);
   }
 
   async function share(body, button) {
