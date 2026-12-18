@@ -1257,39 +1257,52 @@ function updateDate() {
 
   async function dhikrImage(item) {
     const width = 1080;
+    const maxWidth = width - 240;
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
-    const maxWidth = width - 190;
+    /* قياس منفصل بنفس إعدادات الرسم: تغيير حجم الكانفس يصفّر حالته */
+    const meter = document.createElement("canvas").getContext("2d");
+    meter.direction = "rtl";
+    meter.textAlign = "center";
 
     try {
-      await document.fonts.load('40px "Amiri Quran"');
-      await document.fonts.load('30px "Amiri"');
+      await document.fonts.load('80px "Amiri Quran"', "الله");
+      await document.fonts.load('30px "Amiri"', "طمأنينة");
+      await document.fonts.ready;
     } catch (_) {}
 
-    /* نُصغّر الخط تدريجيًا حتى يدخل النص في مساحة معقولة */
-    const sizes = [
-      { font: 44, line: 76 },
-      { font: 40, line: 68 },
-      { font: 36, line: 62 },
-      { font: 32, line: 56 },
-      { font: 28, line: 50 }
-    ];
-    let picked = null;
-    let lines = [];
-    for (const size of sizes) {
-      ctx.font = size.font + 'px "Amiri Quran", serif';
-      const wrapped = wrapCanvasLines(ctx, item.text, maxWidth);
-      if (wrapped.length * size.line <= 980) {
-        picked = size;
-        lines = wrapped;
-        break;
+    /* نختار أكبر خط يدخل النص، وأصغر ورقة تكفي: النص هو البطل لا الفراغ */
+    const FOOTER = 250;
+    const TOP = 140;
+    const SOURCE_ZONE = 120;
+    let chosen = null;
+    for (const height of [1080, 1350, 1620, 1900, 2200, 2600]) {
+      const budget = height - TOP - FOOTER - SOURCE_ZONE;
+      for (let font = 110; font >= 30; font -= 2) {
+        meter.font = font + 'px "Amiri Quran", serif';
+        const lines = wrapCanvasLines(meter, item.text, maxWidth);
+        const lineHeight = Math.round(font * 1.6);
+        if (lines.length * lineHeight <= budget) {
+          chosen = { font, lineHeight, lines, height };
+          break;
+        }
       }
-      picked = size;
-      lines = wrapped;
+      if (chosen) break;
+    }
+    if (!chosen) {
+      const font = 30;
+      const lineHeight = 48;
+      meter.font = font + 'px "Amiri Quran", serif';
+      const lines = wrapCanvasLines(meter, item.text, maxWidth);
+      chosen = {
+        font,
+        lineHeight,
+        lines,
+        height: TOP + FOOTER + SOURCE_ZONE + lines.length * lineHeight
+      };
     }
 
-    const blockHeight = lines.length * picked.line;
-    const height = Math.max(1350, 300 + blockHeight + 380);
+    const height = chosen.height;
     canvas.width = width;
     canvas.height = height;
 
@@ -1306,38 +1319,47 @@ function updateDate() {
     ctx.lineWidth = 1.5;
     ctx.strokeRect(48, 48, width - 96, height - 96);
 
-    ctx.textAlign = "center";
+    /* إعادة إعداد السياق بعد تغيير الحجم، ثم النص والمصدر موسّطين */
     ctx.direction = "rtl";
+    ctx.textAlign = "center";
 
-    /* العنوان */
-    ctx.fillStyle = "#8B6A2A";
-    ctx.font = '32px "Amiri", serif';
-    ctx.fillText(item.title, width / 2, 150);
+    /* تحقّق أخير على نفس السياق الذي سيرسم: لا سطر يتجاوز العرض */
+    const budget = height - TOP - FOOTER - SOURCE_ZONE;
+    let font = chosen.font;
+    ctx.font = font + 'px "Amiri Quran", serif';
+    let lines = chosen.lines;
+    const fits = list => list.every(line => ctx.measureText(line).width <= maxWidth);
+    while (font > 30 && (!fits(lines) || lines.length * Math.round(font * 1.6) > budget)) {
+      font -= 2;
+      ctx.font = font + 'px "Amiri Quran", serif';
+      lines = wrapCanvasLines(ctx, item.text, maxWidth);
+    }
+    chosen.font = font;
+    chosen.lineHeight = Math.round(font * 1.6);
+    chosen.lines = lines;
 
-    /* النص */
-    ctx.fillStyle = "#2B2419";
-    ctx.font = picked.font + 'px "Amiri Quran", serif';
-    ctx.textBaseline = "middle";
-    /* نوسّط النص والمصدر معًا بين العنوان والتوقيع */
     ctx.font = '24px "Amiri", serif';
-    const sourceLineCount = Math.min(2, wrapCanvasLines(ctx, item.source, maxWidth).length);
-    const groupHeight = blockHeight + 70 + sourceLineCount * 34;
-    const top = 200;
-    const bottom = height - 300;
+    const sourceLines = wrapCanvasLines(meter, item.source, maxWidth).slice(0, 2);
+    const blockHeight = chosen.lines.length * chosen.lineHeight;
+    const groupHeight = blockHeight + 70 + sourceLines.length * 34;
+    const top = TOP;
+    const bottom = height - FOOTER;
     const textTop = top + Math.max(0, (bottom - top - groupHeight) / 2);
-    let y = textTop + picked.line / 2;
-    lines.forEach(line => {
+
+    ctx.fillStyle = "#2B2419";
+    ctx.font = chosen.font + 'px "Amiri Quran", serif';
+    ctx.textBaseline = "middle";
+    let y = textTop + chosen.lineHeight / 2;
+    chosen.lines.forEach(line => {
       ctx.fillText(line, width / 2, y);
-      y += picked.line;
+      y += chosen.lineHeight;
     });
 
-    /* المصدر */
     ctx.textBaseline = "alphabetic";
     ctx.fillStyle = "rgba(43,36,25,0.62)";
     ctx.font = '24px "Amiri", serif';
-    const sourceLines = wrapCanvasLines(ctx, item.source, maxWidth);
     let sy = textTop + blockHeight + 70;
-    sourceLines.slice(0, 2).forEach(line => {
+    sourceLines.forEach(line => {
       ctx.fillText(line, width / 2, sy);
       sy += 34;
     });
