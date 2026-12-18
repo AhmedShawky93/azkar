@@ -1013,9 +1013,34 @@ function updateDate() {
   let searchQuery = "";
   
   /* المسار في العنوان نفسه، فيبقى على نفس الشاشة بعد التحديث وإعادة الفتح */
-  function routeHash(page, category) {
-    return "#/" + page + (category ? "/" + encodeURIComponent(category) : "");
+  function routeHash(page, category, focus) {
+    let hash = "#/" + page + (category ? "/" + encodeURIComponent(category) : "");
+    if (focus) hash = "#/dhikr/" + encodeURIComponent(category) + "/" + encodeURIComponent(focus);
+    return hash;
   }
+
+  /* رابط ثابت لذكر واحد، يُشارَك ويُفتح على البطاقة نفسها */
+  function dhikrUrl(item) {
+    return location.origin + location.pathname + routeHash("category", item.cat, item.id);
+  }
+
+  function focusCard(id) {
+    if (!id) return false;
+    let node = null;
+    try {
+      const safe = window.CSS && CSS.escape ? CSS.escape(id) : id.replace(/["\\]/g, "\\$&");
+      node = document.querySelector('[data-dhikr-id="' + safe + '"]');
+    } catch {
+      node = null;
+    }
+    if (!node) return false;
+    node.scrollIntoView({ block: "center", behavior: "auto" });
+    node.classList.add("shared-hit");
+    setTimeout(() => node.classList.remove("shared-hit"), 2800);
+    return true;
+  }
+
+  let currentFocus = "";
 
   function knownRoute(page) {
     const ids = [].concat(
@@ -1023,7 +1048,7 @@ function updateDate() {
       EXTRA_PAGES.map(item => item[0]),
       PRAYER_PAGES.map(item => item[0]),
       CATEGORIES.map(item => item[0]),
-      ["home", "category", "surah"]
+      ["home", "category", "surah", "dhikr"]
     );
     return ids.indexOf(page) !== -1;
   }
@@ -1038,22 +1063,29 @@ function updateDate() {
     }
     if (!raw) return false;
     const parts = raw.split("/");
-    const page = parts[0];
+    let page = parts[0];
+    let category = parts[1] || "";
+    let focus = parts[2] || "";
+    if (page === "dhikr") {
+      page = "category";
+    } else {
+      focus = "";
+    }
     if (!knownRoute(page)) return false;
-    const category = parts[1] || "";
-    navigate(page, category, true);
+    navigate(page, category, true, focus);
     return true;
   }
 
-  function navigate(page, category = "", fromUrl = false) {
+  function navigate(page, category = "", fromUrl = false, focus = "") {
     currentPage = page;
     currentCategory = category;
+    currentFocus = focus || "";
     searchQuery = "";
     if (!fromUrl) {
-      const hash = routeHash(page, category);
+      const hash = routeHash(page, category, currentFocus);
       if (location.hash !== hash) {
         try {
-          history.pushState({ page, category }, "", hash);
+          history.pushState({ page, category, focus: currentFocus }, "", hash);
         } catch {
           location.hash = hash;
         }
@@ -1062,7 +1094,12 @@ function updateDate() {
     closeDrawer();
     render();
     $("view").focus({ preventScroll: true });
-    scrollToView();
+    if (currentFocus) {
+      focusCard(currentFocus);
+      setTimeout(() => focusCard(currentFocus), 300);
+    } else {
+      scrollToView();
+    }
   }
 
   /* يجعل بداية المحتوى تحت الشريط العلوي الثابت مباشرة */
@@ -1179,8 +1216,37 @@ function updateDate() {
     }
   }
   
+  async function shareItem(item) {
+    const url = dhikrUrl(item);
+    const short = item.text.length > 180 ? item.text.slice(0, 180).trim() + "…" : item.text;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: item.title,
+          text: short,
+          url
+        });
+        return;
+      } catch (error) {
+        if (error && error.name === "AbortError") return;
+      }
+    }
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+      /* بعض المتصفحات تترك الكتابة معلّقة بلا نتيجة، فلا ننتظرها بلا نهاية */
+      await Promise.race([
+        navigator.clipboard.writeText(url),
+        new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 1200))
+      ]);
+      toast("تم نسخ رابط الذكر، أرسله لمن تشاء.");
+    } catch {
+      toast("الرابط: " + url);
+    }
+  }
+
   function createCard(item, onListChange = () => {}) {
     const card = element("article", "box card");
+    card.dataset.dhikrId = item.id;
     const top = element("div", "card-head");
     const titleWrap = element("div");
   
@@ -1301,6 +1367,11 @@ function updateDate() {
       routineButton,
       iconButton("copy", "نسخ النص", () => copyItem(item))
     );
+
+    /* المشاركة: رابط يفتح على الذكر نفسه عند من يستلمه */
+    if (!item.personal) {
+      extras.append(iconButton("shareNode", "مشاركة الذكر", () => shareItem(item)));
+    }
   
     if (item.personal) {
       extras.append(iconButton("trash", "حذف", () => {
@@ -1401,6 +1472,11 @@ function updateDate() {
       ));
     }
   
+    if (currentFocus) {
+      view.append(element("p", "note shared-note",
+        "هذا هو الذكر الذي فُتح من الرابط، ومحدَّد لك بالأسفل."));
+    }
+
     const toolbar = element("div", "toolbar");
     const search = element("input");
     search.type = "search";
@@ -1451,7 +1527,7 @@ function updateDate() {
         ].join(" ");
   
         return normalize(searchable).includes(query) &&
-          (!state.hideCompleted || !completed(item));
+          (!state.hideCompleted || !completed(item) || item.id === currentFocus);
       });
   
       summary.textContent =

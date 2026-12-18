@@ -315,6 +315,17 @@ small, .muted { color: var(--muted) }
   break-inside: avoid;
 }
 .card.completed { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)) }
+
+/* البطاقة التي فُتحت من رابط مُشارَك */
+.card.shared-hit {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent), var(--shadow);
+  animation: sharedHit 2.8s ease-out;
+}
+@keyframes sharedHit {
+  0% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 40%, transparent), var(--shadow) }
+  100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent), var(--shadow) }
+}
 .card-head {
   display: flex;
   gap: 8px;
