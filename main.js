@@ -1348,7 +1348,7 @@ function updateDate() {
     ctx.fillText("طمأنينة", width / 2, height - 110);
     ctx.fillStyle = "rgba(43,36,25,0.45)";
     ctx.font = '20px "Amiri", serif';
-    ctx.fillText("أذكارك معك، في كل وقت · " + location.host + location.pathname,
+    ctx.fillText("أذكارك معك، في كل وقت · " + appAddress(),
       width / 2, height - 74);
 
     return new Promise(resolve => canvas.toBlob(blob => resolve(blob), "image/png"));
@@ -1381,8 +1381,22 @@ function updateDate() {
   const APP_PITCH =
     "طمأنينة — أذكار الصباح والمساء ووردك اليومي، مع المصحف ومواقيت الصلاة واتجاه القبلة، في تطبيق واحد.";
 
+  /* عنوان التطبيق كما يُطبع في الصور ويُشارَك؛ لا يطبع عنوانًا محليًا أبدًا */
+  const APP_ADDRESS = "ahmedshawky93.github.io/azkar";
+
+  function appAddress() {
+    const host = location.host || "";
+    const local = !host || /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])/.test(host) ||
+      location.protocol === "file:";
+    if (local) return APP_ADDRESS;
+    return host + location.pathname.replace(/[^/]*$/, "");
+  }
+
   /* رابط التطبيق نفسه، بلا أي مسار داخلي */
   function appUrl() {
+    if (/^(localhost|127\.0\.0\.1|0\.0\.0\.0)/.test(location.host || "") || location.protocol === "file:") {
+      return "https://" + APP_ADDRESS + "/";
+    }
     return location.origin + location.pathname;
   }
 
