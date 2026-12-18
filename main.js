@@ -1389,7 +1389,7 @@ function updateDate() {
     const local = !host || /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])/.test(host) ||
       location.protocol === "file:";
     if (local) return APP_ADDRESS;
-    return host + location.pathname.replace(/[^/]*$/, "");
+    return (host + location.pathname.replace(/[^/]*$/, "")).replace(/\/+$/, "");
   }
 
   /* رابط التطبيق نفسه، بلا أي مسار داخلي */

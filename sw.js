@@ -3,7 +3,7 @@
    عند كل تحديث يُرفع رقم VERSION، فتُحذف النسخة القديمة من التخزين
    ويصل الجديد إلى الجهاز عند إعادة التحميل. */
 
-const VERSION = "v5.0.6";
+const VERSION = "v5.0.7";
 const CACHE = "tamanina-" + VERSION;
 
 const ASSETS = [
