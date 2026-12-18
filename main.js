@@ -8,6 +8,7 @@ const CATEGORIES = [
   ["sleep", "أذكار النوم", "moonstar"],
   ["wake", "الاستيقاظ", "sunrise"],
   ["prayer", "بعد الصلاة", "mosque"],
+  ["istikharah", "الاستخارة", "star"],
   ["wudu", "الوضوء", "drop"],
   ["mosque", "المسجد والأذان", "bell"],
   ["home", "المنزل", "house"],
@@ -384,6 +385,25 @@ add("prayer-tahlil", "prayer", "تمام المائة",
 add("prayer-mani", "prayer", "اللهم لا مانع لما أعطيت",
   "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ.",
   "صحيح البخاري وصحيح مسلم");
+
+/* ===== الاستخارة: الكيفية والدعاء ===== */
+
+add("istikharah-how", "istikharah", "كيفية صلاة الاستخارة",
+  "١) إذا هممت بأمر فتوضأ، ٢) وصلِّ ركعتين من غير الفريضة، ٣) ثم احمد الله وصلِّ على النبي ﷺ، " +
+  "٤) وقل دعاء الاستخارة وسمِّ حاجتك مكان «هذا الأمر»، ٥) ثم امضِ في أمرك.",
+  "صحيح البخاري — حديث جابر بن عبد الله رضي الله عنه (١١٦٦)", 1,
+  "قال أهل العلم: لا يُشترط أن ترى رؤيا أو منامًا؛ فإذا تيسّر الأمر وانشرح له صدرك فامضِ، " +
+  "وإن انصرف عنه فذلك صرفه، ويجوز تكرار الاستخارة. والدعاء يكون بعد السلام على الراجح، وورد بعد الصلاة في بعض الروايات.");
+
+add("istikharah-dua", "istikharah", "دعاء الاستخارة",
+  "اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، " +
+  "فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ، وَتَعْلَمُ وَلَا أَعْلَمُ، وَأَنْتَ عَلَّامُ الْغُيُوبِ. " +
+  "اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي، " +
+  "عَاجِلِ أَمْرِي وَآجِلِهِ، فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ، " +
+  "وَإِنْ كُنْتَ تَعْلَمُ أَنَّهُ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي، عَاجِلِ أَمْرِي وَآجِلِهِ، " +
+  "فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ، وَاقْدُرْ لِي الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ.",
+  "صحيح البخاري (١١٦٦، ٦٣٨٢)", 1,
+  "وتسمّي حاجتك مكان قوله «هذا الأمر». وفي رواية: «ثم رضّني به».");
 
 add("wudu-after", "wudu", "بعد الوضوء",
   "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ.",
@@ -1216,6 +1236,148 @@ function updateDate() {
     }
   }
   
+  /* ===== مشاركة الذكر كصورة، بنفس روح صورة الآية ===== */
+
+  function wrapCanvasLines(ctx, text, maxWidth) {
+    const words = String(text).split(/\s+/).filter(Boolean);
+    const lines = [];
+    let line = "";
+    words.forEach(word => {
+      const candidate = line ? line + " " + word : word;
+      if (ctx.measureText(candidate).width > maxWidth && line) {
+        lines.push(line);
+        line = word;
+      } else {
+        line = candidate;
+      }
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  async function dhikrImage(item) {
+    const width = 1080;
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    const maxWidth = width - 190;
+
+    try {
+      await document.fonts.load('40px "Amiri Quran"');
+      await document.fonts.load('30px "Amiri"');
+    } catch (_) {}
+
+    /* نُصغّر الخط تدريجيًا حتى يدخل النص في مساحة معقولة */
+    const sizes = [
+      { font: 44, line: 76 },
+      { font: 40, line: 68 },
+      { font: 36, line: 62 },
+      { font: 32, line: 56 },
+      { font: 28, line: 50 }
+    ];
+    let picked = null;
+    let lines = [];
+    for (const size of sizes) {
+      ctx.font = size.font + 'px "Amiri Quran", serif';
+      const wrapped = wrapCanvasLines(ctx, item.text, maxWidth);
+      if (wrapped.length * size.line <= 980) {
+        picked = size;
+        lines = wrapped;
+        break;
+      }
+      picked = size;
+      lines = wrapped;
+    }
+
+    const blockHeight = lines.length * picked.line;
+    const height = Math.max(1350, 300 + blockHeight + 380);
+    canvas.width = width;
+    canvas.height = height;
+
+    /* الورق والإطار */
+    const paper = ctx.createLinearGradient(0, 0, 0, height);
+    paper.addColorStop(0, "#FCF8EE");
+    paper.addColorStop(1, "#F3EBD6");
+    ctx.fillStyle = paper;
+    ctx.fillRect(0, 0, width, height);
+    ctx.strokeStyle = "rgba(139,106,42,0.75)";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(34, 34, width - 68, height - 68);
+    ctx.strokeStyle = "rgba(139,106,42,0.35)";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(48, 48, width - 96, height - 96);
+
+    ctx.textAlign = "center";
+    ctx.direction = "rtl";
+
+    /* العنوان */
+    ctx.fillStyle = "#8B6A2A";
+    ctx.font = '32px "Amiri", serif';
+    ctx.fillText(item.title, width / 2, 150);
+
+    /* النص */
+    ctx.fillStyle = "#2B2419";
+    ctx.font = picked.font + 'px "Amiri Quran", serif';
+    ctx.textBaseline = "middle";
+    /* نوسّط النص والمصدر معًا بين العنوان والتوقيع */
+    ctx.font = '24px "Amiri", serif';
+    const sourceLineCount = Math.min(2, wrapCanvasLines(ctx, item.source, maxWidth).length);
+    const groupHeight = blockHeight + 70 + sourceLineCount * 34;
+    const top = 200;
+    const bottom = height - 300;
+    const textTop = top + Math.max(0, (bottom - top - groupHeight) / 2);
+    let y = textTop + picked.line / 2;
+    lines.forEach(line => {
+      ctx.fillText(line, width / 2, y);
+      y += picked.line;
+    });
+
+    /* المصدر */
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "rgba(43,36,25,0.62)";
+    ctx.font = '24px "Amiri", serif';
+    const sourceLines = wrapCanvasLines(ctx, item.source, maxWidth);
+    let sy = textTop + blockHeight + 70;
+    sourceLines.slice(0, 2).forEach(line => {
+      ctx.fillText(line, width / 2, sy);
+      sy += 34;
+    });
+
+    /* التوقيع */
+    ctx.fillStyle = "rgba(139,106,42,0.9)";
+    ctx.font = '26px "Amiri", serif';
+    ctx.fillText("طمأنينة", width / 2, height - 110);
+    ctx.fillStyle = "rgba(43,36,25,0.45)";
+    ctx.font = '20px "Amiri", serif';
+    ctx.fillText("أذكارك معك، في كل وقت · " + location.host + location.pathname,
+      width / 2, height - 74);
+
+    return new Promise(resolve => canvas.toBlob(blob => resolve(blob), "image/png"));
+  }
+
+  async function shareDhikrImage(item) {
+    try {
+      const blob = await dhikrImage(item);
+      if (!blob) throw new Error("no image");
+      const file = new File([blob], "dhikr-" + item.id + ".png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: item.title });
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "dhikr-" + item.id + ".png";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      toast("تم تنزيل صورة الذكر.");
+    } catch (error) {
+      if (error && error.name === "AbortError") return;
+      toast("تعذر إنشاء الصورة على هذا المتصفح.");
+    }
+  }
+
   const APP_PITCH =
     "طمأنينة — أذكار الصباح والمساء ووردك اليومي، مع المصحف ومواقيت الصلاة واتجاه القبلة، في تطبيق واحد.";
 
@@ -1375,7 +1537,7 @@ function updateDate() {
     actions.append(countButton, resetButton);
     card.append(actions, progress);
   
-    const extras = element("div", "row actions");
+    const extras = element("div", "row actions extras");
   
     const routineButton = button("", () => {
       const exists = state.routine.includes(item.id);
@@ -1392,7 +1554,9 @@ function updateDate() {
       iconButton("copy", "نسخ النص", () => copyItem(item))
     );
 
-    /* المشاركة: رابط يفتح على الذكر نفسه عند من يستلمه */
+    /* المشاركة: رابط يفتح على الذكر نفسه، أو صورة جاهزة للإرسال */
+    extras.append(iconButton("share", "مشاركة كصورة", () => shareDhikrImage(item)));
+
     if (!item.personal) {
       extras.append(iconButton("shareNode", "مشاركة الذكر", () => shareItem(item)));
     }

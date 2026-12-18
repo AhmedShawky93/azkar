@@ -382,6 +382,19 @@ small, .muted { color: var(--muted) }
   align-items: stretch;
   margin-bottom: 6px;
 }
+/* صف أزرار البطاقة: عمودان متساويان مهما زاد عدد الأزرار */
+.actions.extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.actions.extras > * {
+  flex: 1 1 calc(50% - 7px);
+  min-width: 0;
+  justify-content: center;
+  white-space: nowrap;
+}
+
 .actions .counter {
   display: flex;
   align-items: center;

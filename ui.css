@@ -598,3 +598,15 @@ dialog button { border-radius: var(--r-sm) }
 }
 [data-theme="dark"] .dial { background: var(--surface2) }
 .dial strong { color: var(--accent) }
+
+/* صف أزرار البطاقة: عمودان متساويان مهما زاد عدد الأزرار */
+.card .actions.extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.card .actions.extras > button {
+  flex: 1 1 calc(50% - 8px);
+  min-width: 0;
+  white-space: nowrap;
+}
