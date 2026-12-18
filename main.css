@@ -698,6 +698,23 @@ footer {
 .drawer-close { display: none }
 .sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px }
 
+.sidebar-foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line) }
+.share-app {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.share-app:hover { border-color: var(--accent); color: var(--accent) }
+
 /* الأدوات الصغيرة أعلى قائمة البطاقات */
 .list-controls { margin-bottom: 8px; gap: 6px }
 .list-controls p { font-size: 11.5px; margin: 0 }

@@ -1216,6 +1216,40 @@ function updateDate() {
     }
   }
   
+  const APP_PITCH =
+    "طمأنينة — أذكار الصباح والمساء ووردك اليومي، مع المصحف ومواقيت الصلاة واتجاه القبلة، في تطبيق واحد.";
+
+  /* رابط التطبيق نفسه، بلا أي مسار داخلي */
+  function appUrl() {
+    return location.origin + location.pathname;
+  }
+
+  async function copyLinkWithToast(url, okText) {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+      await Promise.race([
+        navigator.clipboard.writeText(url),
+        new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 1200))
+      ]);
+      toast(okText);
+    } catch {
+      toast("الرابط: " + url);
+    }
+  }
+
+  async function shareApp() {
+    const url = appUrl();
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "طمأنينة", text: APP_PITCH, url });
+        return;
+      } catch (error) {
+        if (error && error.name === "AbortError") return;
+      }
+    }
+    await copyLinkWithToast(url, "تم نسخ رابط التطبيق، أرسله لمن تشاء.");
+  }
+
   async function shareItem(item) {
     const url = dhikrUrl(item);
     const short = item.text.length > 180 ? item.text.slice(0, 180).trim() + "…" : item.text;
@@ -1231,17 +1265,7 @@ function updateDate() {
         if (error && error.name === "AbortError") return;
       }
     }
-    try {
-      if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
-      /* بعض المتصفحات تترك الكتابة معلّقة بلا نتيجة، فلا ننتظرها بلا نهاية */
-      await Promise.race([
-        navigator.clipboard.writeText(url),
-        new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 1200))
-      ]);
-      toast("تم نسخ رابط الذكر، أرسله لمن تشاء.");
-    } catch {
-      toast("الرابط: " + url);
-    }
+    await copyLinkWithToast(url, "تم نسخ رابط الذكر، أرسله لمن تشاء.");
   }
 
   function createCard(item, onListChange = () => {}) {
@@ -1956,6 +1980,15 @@ function updateDate() {
     view.append(heading("", "خصص القراءة واحتفظ بنسخة من بياناتك."));
   
     const grid = element("div", "settings-grid");
+    const shareBox = element("section", "box");
+    shareBox.append(
+      element("h2", "", "شارك التطبيق"),
+      element("p", "muted",
+        "أرسل رابط طمأنينة لمن تحب؛ يفتح عندهم في المتصفح مباشرة بلا تسجيل."),
+      button("مشاركة التطبيق", shareApp, "primary")
+    );
+    grid.append(shareBox);
+
     const appearance = element("section", "box");
     appearance.append(element("h2", "", "القراءة والمظهر"));
   
@@ -2756,6 +2789,10 @@ function renderAsma() {
 }
 
 /* ===================== التشغيل ===================== */
+
+  if ($("shareAppButton")) {
+    $("shareAppButton").addEventListener("click", shareApp);
+  }
 
   window.addEventListener("popstate", applyUrlRoute);
   window.addEventListener("hashchange", applyUrlRoute);
